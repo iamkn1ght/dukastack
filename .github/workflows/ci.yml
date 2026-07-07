@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint · Typecheck · Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck (strict)
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+  # Staging deploy gate: main auto-deploys, prod is a manual promotion (FND-2).
+  deploy-staging:
+    name: Deploy staging
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build engine (Reboot Pack)
+        run: npm run build
+      # Secrets come from the environment, never the repo. Region pinned eu-west-1.
+      - name: Deploy
+        run: node scripts/reboot-pack.mjs --deploy --env staging
+        env:
+          SUPABASE_REGION: eu-west-1
+          DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
+          MPESA_CONSUMER_KEY: ${{ secrets.STAGING_MPESA_CONSUMER_KEY }}
+          MPESA_CONSUMER_SECRET: ${{ secrets.STAGING_MPESA_CONSUMER_SECRET }}
+          MPESA_PASSKEY: ${{ secrets.STAGING_MPESA_PASSKEY }}
+          DUKASTACK_API_KEYS: ${{ secrets.STAGING_API_KEYS }}

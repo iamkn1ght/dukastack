@@ -1,0 +1,29 @@
+{
+  "name": "@dukastack/postgres",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Postgres/Supabase adapters implementing the Dukastack repository & store ports.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "migrate": "node ./dist/cli-migrate.js"
+  },
+  "dependencies": {
+    "@dukastack/catalog": "0.1.0",
+    "@dukastack/comms": "0.1.0",
+    "@dukastack/core": "0.1.0",
+    "@dukastack/payments": "0.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.10"
+  }
+}

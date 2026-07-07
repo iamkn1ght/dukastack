@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core" },
+    { "path": "packages/payments" },
+    { "path": "packages/catalog" },
+    { "path": "packages/reconciliation" },
+    { "path": "packages/comms" },
+    { "path": "packages/postgres" },
+    { "path": "packages/sdk" },
+    { "path": "apps/api" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node"],
+    // Relaxed at the HTTP/JSON boundary only: zod's `.optional()` yields
+    // `T | undefined`, which fights exactOptional. Domain packages keep it strict.
+    "exactOptionalPropertyTypes": false
+  },
+  "references": [
+    { "path": "../../packages/core" },
+    { "path": "../../packages/catalog" },
+    { "path": "../../packages/payments" },
+    { "path": "../../packages/reconciliation" },
+    { "path": "../../packages/comms" },
+    { "path": "../../packages/postgres" }
+  ],
+  "include": ["src/**/*.ts"]
+}

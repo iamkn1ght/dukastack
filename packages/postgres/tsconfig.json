@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node", "pg"]
+  },
+  "references": [
+    { "path": "../core" },
+    { "path": "../catalog" },
+    { "path": "../payments" },
+    { "path": "../comms" }
+  ],
+  "include": ["src/**/*.ts"]
+}

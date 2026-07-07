@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dukastack — Sprint Backlog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E8;--paper-2:#EFEADD;--ink:#10322A;--ink-soft:#3A4A43;
+    --muted:#6B6A5C;--clay:#BC5A2B;--clay-deep:#9C4720;--native:#2E7D5B;
+    --line:#D8D1BF;--line-soft:#E4DECE;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink-soft);
+    font-family:"Inter",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* HERO */
+  .hero{padding:64px 0 28px;border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--clay-deep);margin:0 0 18px;font-weight:500}
+  h1{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);
+    font-size:clamp(40px,8vw,68px);line-height:.98;letter-spacing:-.02em;margin:0}
+  h1 .stk{font-style:italic;font-weight:400;color:var(--clay)}
+  .sub{font-family:"Fraunces",serif;font-size:clamp(18px,2.3vw,22px);color:var(--ink);margin:18px 0 0;font-weight:400}
+  .chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.04em;
+    border:1px solid var(--line);background:var(--paper-2);padding:6px 11px;color:var(--ink-soft)}
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* PROGRESS */
+  .progress{margin:26px 0 0;padding:18px 20px;background:var(--ink);color:var(--paper)}
+  .progress .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .progress .lab{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8FB0A4}
+  .progress .val{font-family:"Fraunces",serif;font-size:22px;color:var(--paper)}
+  .progress .val b{color:#F0C9A8}
+  .bar{height:8px;background:rgba(255,255,255,.14);overflow:hidden}
+  .bar>span{display:block;height:100%;width:0;background:var(--clay);transition:width .35s ease}
+
+  /* SECTION SHELL */
+  section{padding:42px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;gap:16px;align-items:baseline;margin:0 0 6px}
+  .sec-num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--clay-deep);font-weight:600;flex:none;padding-top:6px}
+  h2{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);font-size:clamp(25px,4vw,32px);line-height:1.05;letter-spacing:-.015em;margin:0}
+  .sec-intro{color:var(--ink-soft);margin:0 0 22px;padding-left:0}
+  @media(min-width:640px){.sec-intro{padding-left:46px}}
+
+  /* SPRINT PLAN TABLE */
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+  th,td{text-align:left;padding:10px 13px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{background:var(--ink);color:var(--paper);font-family:"JetBrains Mono",monospace;
+    font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:500}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:var(--paper-2)}
+  td.spr{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--clay-deep);white-space:nowrap}
+  td.foc{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);font-size:14.5px}
+  td.pts{font-family:"JetBrains Mono",monospace;color:var(--ink);text-align:right;white-space:nowrap}
+  tr.phase-sep td{background:var(--clay);color:var(--paper);font-family:"JetBrains Mono",monospace;
+    font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:7px 13px}
+
+  /* FILTER */
+  .filterbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 20px;padding-left:0}
+  @media(min-width:640px){.filterbar{padding-left:46px}}
+  .filterbar label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  select{font-family:"JetBrains Mono",monospace;font-size:12px;padding:7px 10px;border:1px solid var(--line);
+    background:var(--paper);color:var(--ink);border-radius:0}
+  .reset{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--clay-deep);background:none;border:none;cursor:pointer;text-decoration:underline}
+
+  /* EPIC */
+  .epic{margin-bottom:30px;border:1px solid var(--line);background:var(--paper-2)}
+  .epic.hidden,.story.hidden{display:none}
+  .epic-head{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--ink)}
+  .epic-code{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+    color:var(--paper);background:var(--clay);padding:3px 8px}
+  .epic-name{font-family:"Fraunces",serif;font-weight:600;color:var(--paper);font-size:18px}
+  .epic-meta{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;color:#B9CCC3;white-space:nowrap}
+
+  .story{display:flex;gap:13px;padding:13px 18px;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+  .story:last-child{border-bottom:none}
+  .story input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1.5px solid var(--ink-soft);
+    background:var(--paper);margin:3px 0 0;flex:none;cursor:pointer;border-radius:2px;position:relative}
+  .story input[type=checkbox]:checked{background:var(--native);border-color:var(--native)}
+  .story input[type=checkbox]:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;
+    border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(42deg)}
+  .story input[type=checkbox]:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+  .story-main{flex:1;min-width:0}
+  .story-id{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--clay-deep);font-weight:600;margin-right:8px}
+  .story-title{color:var(--ink);font-weight:500}
+  .story.done .story-title{text-decoration:line-through;color:var(--muted)}
+  .story-ac{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.45}
+  .story-ac b{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--native);font-weight:600}
+  .story-meta{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:150px}
+  .m{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.04em;padding:2px 7px;border:1px solid var(--line);color:var(--ink-soft);white-space:nowrap}
+  .m.pt{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .m.sp{color:var(--clay-deep);border-color:var(--clay)}
+  .m.must{color:var(--clay-deep);border-color:var(--clay-deep);font-weight:600}
+  .m.should{color:var(--ink);border-color:var(--ink-soft)}
+  .m.could{color:var(--muted)}
+
+  .note{font-size:13px;color:var(--muted);font-style:italic;margin:8px 0 0;padding-left:0}
+  @media(min-width:640px){.note{padding-left:46px}}
+
+  footer{padding:34px 0 60px}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+
+  .fade{opacity:0;transform:translateY(8px);animation:rise .6s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}.bar>span{transition:none}}
+
+  @media print{body{background:#fff;font-size:10.5pt}.progress,.epic-head,thead th,tr.phase-sep td,.m.pt{-webkit-print-color-adjust:exact;print-color-adjust:exact}.filterbar{display:none}.epic{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap fade">
+    <p class="eyebrow">Kirimon Market Ventures · Delivery</p>
+    <h1>Duka<span class="stk">stack</span> · Sprint Backlog</h1>
+    <p class="sub">MVP (Phase 0 → Done) and Phase 1 (services-led merchant wedge), on a tight 1-week cadence.</p>
+
+    <div class="chips">
+      <span class="chip"><b>Cadence</b> 1-week sprints</span>
+      <span class="chip"><b>Squad</b> ~2–3 eng + founder</span>
+      <span class="chip"><b>Span</b> Sprint 0 → 13 (~14 wks)</span>
+      <span class="chip"><b>Stories</b> 51</span>
+      <span class="chip"><b>Points</b> ~154</span>
+    </div>
+
+    <div class="progress" aria-live="polite">
+      <div class="top">
+        <span class="lab">Session progress</span>
+        <span class="val"><b id="pDone">0</b> / <span id="pTotal">0</span> pts · <span id="pPct">0</span>%</span>
+      </div>
+      <div class="bar"><span id="pBar"></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SPRINT PLAN -->
+  <section>
+    <div class="sec-head"><span class="sec-num">A</span><h2>Sprint plan</h2></div>
+    <p class="sec-intro">Each sprint is one week. Points are directional; the substrate is pre-built (Medusa v2), so engineering is spent on the rails, not the primitives. Phase 1 sprints blend build with go-to-market, so their estimates are looser by nature.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Sprint</th><th>Focus</th><th>Epics</th><th>Pts</th></tr></thead>
+        <tbody>
+          <tr class="phase-sep"><td colspan="4">MVP · Phase 0 → Done test</td></tr>
+          <tr><td class="spr">S0</td><td class="foc">Foundation & infra</td><td>FND</td><td class="pts">9</td></tr>
+          <tr><td class="spr">S1</td><td class="foc">M-Pesa module + catalog model</td><td>PAY · CAT</td><td class="pts">13</td></tr>
+          <tr><td class="spr">S2</td><td class="foc">Payment state machine + merchant admin</td><td>PAY · CAT</td><td class="pts">15</td></tr>
+          <tr><td class="spr">S3</td><td class="foc">Reference storefront + cart</td><td>STF · CAT</td><td class="pts">11</td></tr>
+          <tr><td class="spr">S4</td><td class="foc">On-site checkout end-to-end + refunds + card fallback</td><td>PAY · STF</td><td class="pts">14</td></tr>
+          <tr><td class="spr">S5</td><td class="foc">Comms + reconciliation</td><td>MSG · REC</td><td class="pts">15</td></tr>
+          <tr><td class="spr">S6</td><td class="foc">API + SDK + metering + quality floor</td><td>API · REC · REG · CAT</td><td class="pts">12</td></tr>
+          <tr><td class="spr">S7</td><td class="foc">Docs, agentic-ready catalog, regulatory & security</td><td>API · REG</td><td class="pts">10</td></tr>
+          <tr><td class="spr">S8</td><td class="foc">Pilot onboarding → the Done test</td><td>PIL</td><td class="pts">13</td></tr>
+          <tr class="phase-sep"><td colspan="4">Phase 1 · Services-led merchant wedge</td></tr>
+          <tr><td class="spr">S9</td><td class="foc">Store-in-a-fortnight build kit</td><td>KIT</td><td class="pts">8</td></tr>
+          <tr><td class="spr">S10</td><td class="foc">Self-onboarding + take-rate on + results dashboards</td><td>KIT · FEE · ACQ</td><td class="pts">11</td></tr>
+          <tr><td class="spr">S11</td><td class="foc">Billing + sourcing engine</td><td>FEE · ACQ</td><td class="pts">8</td></tr>
+          <tr><td class="spr">S12</td><td class="foc">External cohort onboarding + references</td><td>ACQ</td><td class="pts">7</td></tr>
+          <tr><td class="spr">S13</td><td class="foc">Support SLAs + productized care</td><td>SUP</td><td class="pts">8</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BACKLOG -->
+  <section>
+    <div class="sec-head"><span class="sec-num">B</span><h2>Backlog</h2></div>
+    <p class="sec-intro">Stories grouped by epic. Tick to track progress (resets on reload). <span class="mono" style="font-size:12px">Must</span> = MVP-critical, <span class="mono" style="font-size:12px">Should</span> = strongly wanted, <span class="mono" style="font-size:12px">Could</span> = if capacity allows.</p>
+
+    <div class="filterbar">
+      <label for="sprintFilter">Filter sprint</label>
+      <select id="sprintFilter">
+        <option value="all">All sprints</option>
+        <option value="S0">S0</option><option value="S1">S1</option><option value="S2">S2</option>
+        <option value="S3">S3</option><option value="S4">S4</option><option value="S5">S5</option>
+        <option value="S6">S6</option><option value="S7">S7</option><option value="S8">S8</option>
+        <option value="S9">S9</option><option value="S10">S10</option><option value="S11">S11</option>
+        <option value="S12">S12</option><option value="S13">S13</option>
+      </select>
+      <button class="reset" id="resetBtn">reset ticks</button>
+    </div>
+
+    <div id="board">
+
+      <!-- FND -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">FND</span><span class="epic-name">Foundation & Infra</span><span class="epic-meta">S0 · 9 pts</span></div>
+        <div class="story" data-sprint="S0" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">FND-1</span><span class="story-title">Stand up Medusa v2 on KMV infra, reproducible from a versioned Reboot Pack</span></div><div class="story-ac"><b>Done when</b> a fresh deploy from the Reboot Pack boots admin + API; Supabase locked to eu-west-1.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S0</span></div></div>
+        <div class="story" data-sprint="S0" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">FND-2</span><span class="story-title">CI/CD + dev/staging/prod environments with secrets management</span></div><div class="story-ac"><b>Done when</b> merge to main auto-deploys staging; prod is gated; secrets are not in code.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S0</span></div></div>
+        <div class="story" data-sprint="S0" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">FND-3</span><span class="story-title">Repo conventions, Node 22 / TS / Fastify alignment, lint + test scaffold</span></div><div class="story-ac"><b>Done when</b> lint and tests run in CI and a baseline test passes.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S0</span></div></div>
+        <div class="story" data-sprint="S0" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">FND-4</span><span class="story-title">Observability baseline — logs, error tracking, uptime</span></div><div class="story-ac"><b>Done when</b> errors surface to a channel and basic dashboards exist.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S0</span></div></div>
+      </div>
+
+      <!-- PAY -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">PAY</span><span class="epic-name">M-Pesa Payment Module</span><span class="epic-meta">S1–S4 · 26 pts</span></div>
+        <div class="story" data-sprint="S1" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-1</span><span class="story-title">Kipkiren Pay / direct-Daraja provider as a swappable Medusa payment module</span></div><div class="story-ac"><b>Done when</b> the module registers as a payment provider and sandbox token auth works.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S1</span></div></div>
+        <div class="story" data-sprint="S1" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-2</span><span class="story-title">STK-push initiation from cart → checkout</span></div><div class="story-ac"><b>Done when</b> the customer's phone receives the STK prompt and a payment intent is bound to the order.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S1</span></div></div>
+        <div class="story" data-sprint="S2" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-3</span><span class="story-title">Callback handling + order state machine (pending → paid → failed)</span></div><div class="story-ac"><b>Done when</b> a successful payment confirms the order and failures never leave an orphaned order.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S2</span></div></div>
+        <div class="story" data-sprint="S2" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-4</span><span class="story-title">STK retry + timeout handling with idempotency</span></div><div class="story-ac"><b>Done when</b> a timed-out STK can be retried with no duplicate charge.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S2</span></div></div>
+        <div class="story" data-sprint="S2" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-7</span><span class="story-title">Webhook signature verification + replay protection</span></div><div class="story-ac"><b>Done when</b> replayed or forged callbacks are rejected and never double-process.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S2</span></div></div>
+        <div class="story" data-sprint="S4" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-5</span><span class="story-title">Partial refund flow over M-Pesa</span></div><div class="story-ac"><b>Done when</b> a partial refund issues correctly and reflects in the order and reconciliation.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S4</span></div></div>
+        <div class="story" data-sprint="S4" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">PAY-6</span><span class="story-title">Paystack card fallback module</span></div><div class="story-ac"><b>Done when</b> a non-M-Pesa card checkout completes end-to-end at least once.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m should">Should</span><span class="m sp">S4</span></div></div>
+      </div>
+
+      <!-- CAT -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">CAT</span><span class="epic-name">Catalog & Admin</span><span class="epic-meta">S1–S6 · 15 pts</span></div>
+        <div class="story" data-sprint="S1" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">CAT-1</span><span class="story-title">Product / variant / price model + inventory tracking</span></div><div class="story-ac"><b>Done when</b> a product with variants and prices can be created and stock is tracked.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S1</span></div></div>
+        <div class="story" data-sprint="S2" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">CAT-2</span><span class="story-title">Merchant admin usable by a non-engineer for catalog + inventory</span></div><div class="story-ac"><b>Done when</b> a non-technical user creates a product and adjusts stock unaided in a usability test.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S2</span></div></div>
+        <div class="story" data-sprint="S3" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">CAT-3</span><span class="story-title">Orders view in admin with accurate status</span></div><div class="story-ac"><b>Done when</b> orders appear with correct status and stock decrements on order.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S3</span></div></div>
+        <div class="story" data-sprint="S6" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">CAT-4</span><span class="story-title">Oversell prevention</span></div><div class="story-ac"><b>Done when</b> an out-of-stock variant cannot be ordered.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S6</span></div></div>
+      </div>
+
+      <!-- STF -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">STF</span><span class="epic-name">Storefront</span><span class="epic-meta">S3–S4 · 16 pts</span></div>
+        <div class="story" data-sprint="S3" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">STF-1</span><span class="story-title">Next.js reference theme, mobile-first, consuming the API/SDK</span></div><div class="story-ac"><b>Done when</b> the catalog renders and product + cart pages work on mobile.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S3</span></div></div>
+        <div class="story" data-sprint="S3" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">STF-2</span><span class="story-title">Cart + on-site checkout flow (no redirect)</span></div><div class="story-ac"><b>Done when</b> a customer completes checkout without leaving the store.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S3</span></div></div>
+        <div class="story" data-sprint="S4" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">STF-3</span><span class="story-title">M-Pesa STK checkout wired into the storefront end-to-end</span></div><div class="story-ac"><b>Done when</b> a real order is paid via STK on the storefront.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S4</span></div></div>
+        <div class="story" data-sprint="S4" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">STF-4</span><span class="story-title">Core Web Vitals floor on a mid-range Android over mobile network</span></div><div class="story-ac"><b>Done when</b> the storefront meets agreed LCP/INP thresholds on the test device.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S4</span></div></div>
+        <div class="story" data-sprint="S4" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">STF-5</span><span class="story-title">Empty / error / loading states for graceful failure</span></div><div class="story-ac"><b>Done when</b> a failed payment and an empty cart show actionable states.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S4</span></div></div>
+      </div>
+
+      <!-- MSG -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">MSG</span><span class="epic-name">Comms · Todoku</span><span class="epic-meta">S5 · 8 pts</span></div>
+        <div class="story" data-sprint="S5" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">MSG-1</span><span class="story-title">Order confirmation over SMS / WhatsApp via Todoku</span></div><div class="story-ac"><b>Done when</b> a paid order triggers a confirmation message.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S5</span></div></div>
+        <div class="story" data-sprint="S5" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">MSG-2</span><span class="story-title">Abandoned-cart recovery (one message)</span></div><div class="story-ac"><b>Done when</b> an abandoned cart triggers one recovery message after a threshold.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S5</span></div></div>
+        <div class="story" data-sprint="S5" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">MSG-3</span><span class="story-title">Delivery / status-update message hook</span></div><div class="story-ac"><b>Done when</b> a status change can trigger a message (scaffolded for Itafika).</div></div><div class="story-meta"><span class="m pt">2</span><span class="m could">Could</span><span class="m sp">S5</span></div></div>
+      </div>
+
+      <!-- REC -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">REC</span><span class="epic-name">Reconciliation & Finance</span><span class="epic-meta">S5–S6 · 9 pts</span></div>
+        <div class="story" data-sprint="S5" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">REC-1</span><span class="story-title">Automated M-Pesa reconciliation — settlement tied to orders</span></div><div class="story-ac"><b>Done when</b> finance can match settlement to orders and discrepancies are flagged.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S5</span></div></div>
+        <div class="story" data-sprint="S5" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">REC-2</span><span class="story-title">Basic financial visibility — sales, settled, pending</span></div><div class="story-ac"><b>Done when</b> a merchant / finance sees daily totals.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S5</span></div></div>
+        <div class="story" data-sprint="S6" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">REC-3</span><span class="story-title">Transaction take-rate metering (at zero rate)</span></div><div class="story-ac"><b>Done when</b> a per-transaction fee is computed and recorded even at 0%.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S6</span></div></div>
+      </div>
+
+      <!-- API -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">API</span><span class="epic-name">API & SDK</span><span class="epic-meta">S6–S7 · 11 pts</span></div>
+        <div class="story" data-sprint="S6" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">API-1</span><span class="story-title">Public REST API surface documented</span></div><div class="story-ac"><b>Done when</b> docs cover catalog / cart / checkout / orders.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S6</span></div></div>
+        <div class="story" data-sprint="S6" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">API-2</span><span class="story-title">Typed JS SDK for storefront consumption</span></div><div class="story-ac"><b>Done when</b> the SDK is published internally and the sample storefront builds against it.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S6</span></div></div>
+        <div class="story" data-sprint="S7" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">API-3</span><span class="story-title">Developer docs good enough for an outside dev (“Brian”) to build unaided</span></div><div class="story-ac"><b>Done when</b> an external dev builds a basic storefront from docs in a dry run.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m should">Should</span><span class="m sp">S7</span></div></div>
+        <div class="story" data-sprint="S7" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">API-4</span><span class="story-title">Catalog architected for the future agentic endpoint</span></div><div class="story-ac"><b>Done when</b> the catalog exposes a structured, machine-readable product feed; the agentic surface is not blocked.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S7</span></div></div>
+      </div>
+
+      <!-- REG -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">REG</span><span class="epic-name">Regulatory & Quality</span><span class="epic-meta">S6–S7 · 7 pts</span></div>
+        <div class="story" data-sprint="S7" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">REG-1</span><span class="story-title">CBK / NPS payment-path posture + DPA 2019 / ODPC data handling, documented</span></div><div class="story-ac"><b>Done when</b> a compliance note is reviewed and signed off.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S7</span></div></div>
+        <div class="story" data-sprint="S6" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">REG-2</span><span class="story-title">Quality floor — keyboard focus, reduced motion, responsive</span></div><div class="story-ac"><b>Done when</b> the storefront + admin pass the accessibility checklist.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m must">Must</span><span class="m sp">S6</span></div></div>
+        <div class="story" data-sprint="S7" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">REG-3</span><span class="story-title">Security pass — secrets, PII, webhook auth review</span></div><div class="story-ac"><b>Done when</b> no high-severity findings remain open.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S7</span></div></div>
+      </div>
+
+      <!-- PIL -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">PIL</span><span class="epic-name">Pilot Onboarding & Ops</span><span class="epic-meta">S8 · 13 pts</span></div>
+        <div class="story" data-sprint="S8" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">PIL-1</span><span class="story-title">Onboard 2–3 KMV-portfolio design-partner merchants live</span></div><div class="story-ac"><b>Done when</b> ≥2 merchants are transacting real M-Pesa volume.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S8</span></div></div>
+        <div class="story" data-sprint="S8" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">PIL-2</span><span class="story-title">Runbooks — support, refund, reconciliation ops</span></div><div class="story-ac"><b>Done when</b> a non-author can execute a refund from the runbook.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S8</span></div></div>
+        <div class="story" data-sprint="S8" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">PIL-3</span><span class="story-title">The Done test — unattended, repeatable, real M-Pesa order by a non-engineer merchant</span></div><div class="story-ac"><b>Done when</b> 3+ consecutive orders complete on-site, reconcile, and are visible — with no Dukastack staff touching the transaction.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S8</span></div></div>
+        <div class="story" data-sprint="S8" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">PIL-4</span><span class="story-title">Pilot feedback loop + issue triage</span></div><div class="story-ac"><b>Done when</b> feedback is captured and P0/P1 issues are triaged.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S8</span></div></div>
+      </div>
+
+      <!-- KIT -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">KIT</span><span class="epic-name">Store-in-a-Fortnight Build Kit</span><span class="epic-meta">S9–S10 · 13 pts</span></div>
+        <div class="story" data-sprint="S9" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">KIT-1</span><span class="story-title">Templated intake → launch pipeline for a merchant store</span></div><div class="story-ac"><b>Done when</b> the pipeline is documented and one store is launched through it.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S9</span></div></div>
+        <div class="story" data-sprint="S9" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">KIT-2</span><span class="story-title">2–3 theming variants on the reference theme</span></div><div class="story-ac"><b>Done when</b> a merchant picks a variant and branding applies without a bespoke build.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S9</span></div></div>
+        <div class="story" data-sprint="S10" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">KIT-3</span><span class="story-title">Merchant self-onboarding (guided, lite)</span></div><div class="story-ac"><b>Done when</b> a merchant completes core setup with minimal hand-holding.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m should">Should</span><span class="m sp">S10</span></div></div>
+        <div class="story" data-sprint="S10" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">KIT-4</span><span class="story-title">Catalog import (CSV / from social)</span></div><div class="story-ac"><b>Done when</b> bulk product import works.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m could">Could</span><span class="m sp">S10</span></div></div>
+      </div>
+
+      <!-- FEE -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">FEE</span><span class="epic-name">Take-rate Activation</span><span class="epic-meta">S10–S11 · 8 pts</span></div>
+        <div class="story" data-sprint="S10" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">FEE-1</span><span class="story-title">Turn on the real bps take-rate + per-merchant config</span></div><div class="story-ac"><b>Done when</b> the fee applies per transaction per the merchant's config.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S10</span></div></div>
+        <div class="story" data-sprint="S11" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">FEE-2</span><span class="story-title">Billing / invoicing for platform fees + take-rate</span></div><div class="story-ac"><b>Done when</b> a merchant invoice is generated and reconciled.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S11</span></div></div>
+        <div class="story" data-sprint="S11" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">FEE-3</span><span class="story-title">Merchant-facing fee transparency vs aggregator-equivalent</span></div><div class="story-ac"><b>Done when</b> the merchant sees fees and the savings vs their status-quo aggregator.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m should">Should</span><span class="m sp">S11</span></div></div>
+      </div>
+
+      <!-- ACQ -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">ACQ</span><span class="epic-name">Acquisition & References</span><span class="epic-meta">S10–S12 · 13 pts</span></div>
+        <div class="story" data-sprint="S10" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">ACQ-2</span><span class="story-title">Results instrumentation — cart recovery, conversion, fee-savings dashboards</span></div><div class="story-ac"><b>Done when</b> quotable per-merchant metrics are produced.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S10</span></div></div>
+        <div class="story" data-sprint="S11" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">ACQ-3</span><span class="story-title">Sourcing engine — social channels, founder network, referrals</span></div><div class="story-ac"><b>Done when</b> repeatable lead flow exists and the pipeline is tracked.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m should">Should</span><span class="m sp">S11</span></div></div>
+        <div class="story" data-sprint="S12" data-pts="5"><input type="checkbox"><div class="story-main"><div><span class="story-id">ACQ-1</span><span class="story-title">First external merchant cohort onboarded (toward 15–30)</span></div><div class="story-ac"><b>Done when</b> ≥10 external merchants are live.</div></div><div class="story-meta"><span class="m pt">5</span><span class="m must">Must</span><span class="m sp">S12</span></div></div>
+        <div class="story" data-sprint="S12" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">ACQ-4</span><span class="story-title">Public reference cases / testimonials</span></div><div class="story-ac"><b>Done when</b> ≥3 quotable references exist.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m could">Could</span><span class="m sp">S12</span></div></div>
+      </div>
+
+      <!-- SUP -->
+      <div class="epic">
+        <div class="epic-head"><span class="epic-code">SUP</span><span class="epic-name">Support & Success Scaling</span><span class="epic-meta">S13 · 8 pts</span></div>
+        <div class="story" data-sprint="S13" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">SUP-1</span><span class="story-title">Support SLAs + merchant-success motion</span></div><div class="story-ac"><b>Done when</b> SLAs are defined and tickets are tracked.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m must">Must</span><span class="m sp">S13</span></div></div>
+        <div class="story" data-sprint="S13" data-pts="3"><input type="checkbox"><div class="story-main"><div><span class="story-id">SUP-2</span><span class="story-title">Productized retainer “care” offering</span></div><div class="story-ac"><b>Done when</b> the care package is priced and sold to ≥1 merchant.</div></div><div class="story-meta"><span class="m pt">3</span><span class="m should">Should</span><span class="m sp">S13</span></div></div>
+        <div class="story" data-sprint="S13" data-pts="2"><input type="checkbox"><div class="story-main"><div><span class="story-id">SUP-3</span><span class="story-title">Per-merchant health / churn-signal monitoring</span></div><div class="story-ac"><b>Done when</b> at-risk merchants are flagged.</div></div><div class="story-meta"><span class="m pt">2</span><span class="m could">Could</span><span class="m sp">S13</span></div></div>
+      </div>
+
+    </div>
+    <p class="note">Estimates assume the Medusa v2 substrate is adopted as recommended. If the engine substrate or default payment rail changes, re-point PAY and STF first — they carry the most risk. The agentic-checkout surface is deliberately out of this backlog but unblocked by API-4.</p>
+  </section>
+
+  <footer>
+    <p>Dukastack sprint backlog · MVP + Phase 1 · 1-week cadence · prepared 27 Jun 2026. Points are directional planning aids, not commitments; Phase 1 blends build with go-to-market. Tick state is session-only and resets on reload.</p>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var stories = Array.prototype.slice.call(document.querySelectorAll('.story'));
+  var pDone = document.getElementById('pDone');
+  var pTotal = document.getElementById('pTotal');
+  var pPct = document.getElementById('pPct');
+  var pBar = document.getElementById('pBar');
+  var filter = document.getElementById('sprintFilter');
+  var resetBtn = document.getElementById('resetBtn');
+
+  var total = stories.reduce(function(s,el){return s + (parseInt(el.dataset.pts,10)||0);},0);
+  pTotal.textContent = total;
+
+  function recompute(){
+    var done = 0;
+    stories.forEach(function(el){
+      var cb = el.querySelector('input');
+      if(cb.checked){ done += parseInt(el.dataset.pts,10)||0; el.classList.add('done'); }
+      else { el.classList.remove('done'); }
+    });
+    var pct = total ? Math.round(done/total*100) : 0;
+    pDone.textContent = done;
+    pPct.textContent = pct;
+    pBar.style.width = pct + '%';
+  }
+
+  stories.forEach(function(el){
+    el.querySelector('input').addEventListener('change', recompute);
+  });
+
+  filter.addEventListener('change', function(){
+    var v = filter.value;
+    document.querySelectorAll('.epic').forEach(function(ep){
+      var any = false;
+      ep.querySelectorAll('.story').forEach(function(st){
+        var show = (v==='all') || (st.dataset.sprint===v);
+        st.classList.toggle('hidden', !show);
+        if(show) any = true;
+      });
+      ep.classList.toggle('hidden', !any);
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    stories.forEach(function(el){ el.querySelector('input').checked = false; });
+    recompute();
+  });
+
+  recompute();
+})();
+</script>
+</body>
+</html>

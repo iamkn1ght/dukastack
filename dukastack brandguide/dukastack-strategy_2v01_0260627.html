@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dukastack — Strategy Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --paper-2:#EFEADD;
+    --ink:#10322A;
+    --ink-soft:#3A4A43;
+    --muted:#6B6A5C;
+    --clay:#BC5A2B;
+    --clay-deep:#9C4720;
+    --native:#2E7D5B;
+    --line:#D8D1BF;
+    --line-soft:#E4DECE;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink-soft);
+    font-family:"Inter",system-ui,sans-serif;font-size:16.5px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 26px}
+  .mono{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:74px 0 34px;border-bottom:2px solid var(--ink)}
+  .eyebrow{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--clay-deep);margin:0 0 22px;font-weight:500;
+  }
+  h1{
+    font-family:"Fraunces",serif;font-weight:600;color:var(--ink);
+    font-size:clamp(46px,9vw,82px);line-height:.96;letter-spacing:-.02em;margin:0;
+  }
+  h1 .stk{font-style:italic;font-weight:400;color:var(--clay)}
+  .lede{
+    font-family:"Fraunces",serif;font-weight:400;font-size:clamp(19px,2.4vw,23px);
+    line-height:1.45;color:var(--ink);max-width:42ch;margin:26px 0 0;
+  }
+  .meta{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:6px 26px;
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
+    padding-top:22px;border-top:1px solid var(--line);
+  }
+  .meta b{color:var(--ink);font-weight:600}
+
+  /* ---------- STACK SIGNATURE ---------- */
+  .stack{margin:40px 0 4px;border:1px solid var(--line);background:var(--paper-2)}
+  .stack-row{
+    display:flex;align-items:center;gap:16px;padding:13px 18px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .stack-row:last-child{border-bottom:none}
+  .stack-row .lbl{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);width:90px;flex:none;
+  }
+  .stack-row .nm{font-family:"Fraunces",serif;font-weight:500;color:var(--ink);font-size:17px}
+  .stack-row .ds{color:var(--ink-soft);font-size:13.5px;margin-left:auto;text-align:right}
+  .stack-row.core{background:var(--ink);}
+  .stack-row.core .lbl{color:#9FB8AD}
+  .stack-row.core .nm{color:var(--paper)}
+  .stack-row.core .ds{color:#B9CCC3}
+  .tag-native{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--native);
+    border:1px solid var(--native);border-radius:2px;padding:1px 6px;margin-left:8px;vertical-align:1px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:48px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin:0 0 22px}
+  .sec-num{
+    font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--clay-deep);
+    font-weight:600;flex:none;padding-top:7px;
+  }
+  h2{
+    font-family:"Fraunces",serif;font-weight:600;color:var(--ink);
+    font-size:clamp(27px,4.3vw,36px);line-height:1.05;letter-spacing:-.015em;margin:0;
+  }
+  h3{
+    font-family:"Fraunces",serif;font-weight:600;color:var(--ink);
+    font-size:19px;line-height:1.25;margin:30px 0 8px;
+  }
+  h4{
+    font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--clay-deep);
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:26px 0 10px;
+  }
+  p{margin:0 0 16px}
+  strong{color:var(--ink);font-weight:600}
+  em{color:var(--ink);font-style:italic}
+  a{color:var(--clay-deep)}
+  .sec-body{padding-left:0}
+  @media(min-width:640px){.sec-body{padding-left:50px}}
+
+  ul{margin:0 0 16px;padding:0;list-style:none}
+  ul li{position:relative;padding-left:22px;margin-bottom:9px}
+  ul li::before{
+    content:"";position:absolute;left:2px;top:.66em;width:7px;height:1px;background:var(--clay);
+  }
+  ul li strong{color:var(--ink)}
+
+  ol{margin:0 0 16px;padding-left:0;counter-reset:li;list-style:none}
+  ol>li{position:relative;padding-left:34px;margin-bottom:13px;counter-increment:li}
+  ol>li::before{
+    content:counter(li,decimal-leading-zero);position:absolute;left:0;top:1px;
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--clay-deep);
+  }
+
+  /* ---------- PULL / THESIS QUOTE ---------- */
+  .pull{
+    margin:30px 0;padding:24px 26px;background:var(--ink);color:var(--paper);
+    border-left:4px solid var(--clay);
+  }
+  .pull .k{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:#8FB0A4;margin:0 0 10px;
+  }
+  .pull p{font-family:"Fraunces",serif;font-size:21px;line-height:1.4;color:var(--paper);margin:0;font-weight:400}
+  .pull em{color:#F0C9A8}
+
+  /* ---------- CALLOUT ---------- */
+  .callout{
+    margin:24px 0;padding:18px 22px;background:var(--paper-2);
+    border:1px solid var(--line);border-top:3px solid var(--clay);
+  }
+  .callout .k{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--clay-deep);margin:0 0 8px;font-weight:600;
+  }
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---------- TABLE ---------- */
+  .tbl-scroll{overflow-x:auto;margin:22px 0;border:1px solid var(--line)}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{
+    background:var(--ink);color:var(--paper);font-family:"JetBrains Mono",monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody td:first-child{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);font-size:15px}
+  tbody tr:nth-child(even){background:var(--paper-2)}
+
+  /* ---------- PERSONA ---------- */
+  .persona{border:1px solid var(--line);background:var(--paper-2);padding:22px 24px;margin:18px 0}
+  .persona .role{
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--clay-deep);margin:0 0 4px;font-weight:600;
+  }
+  .persona h3{margin:0 0 10px}
+  .persona p:last-child{margin-bottom:0}
+
+  /* ---------- DONE TEST ---------- */
+  .donetest{
+    margin:26px 0 4px;padding:22px 24px;border:1.5px dashed var(--native);background:rgba(46,125,91,.05);
+  }
+  .donetest .k{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--native);font-weight:600;margin:0 0 8px;
+  }
+  .donetest p{margin:0;color:var(--ink);font-family:"Fraunces",serif;font-size:18px;line-height:1.45}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:38px 0 64px}
+  footer p{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);line-height:1.7;margin:0}
+
+  /* ---------- LOAD ---------- */
+  .fade{opacity:0;transform:translateY(8px);animation:rise .7s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .pull,.stack-row.core{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap fade">
+    <p class="eyebrow">Kirimon Market Ventures · Strategy Pack</p>
+    <h1>Duka<span class="stk">stack</span></h1>
+    <p class="lede">The M-Pesa-native commerce engine for the East African real economy — composable backend, native rails, delivered builds.</p>
+
+    <div class="stack" aria-label="The Dukastack rails">
+      <div class="stack-row core">
+        <span class="lbl">Core</span><span class="nm">Commerce engine</span>
+        <span class="ds">catalog · cart · checkout · orders · inventory</span>
+      </div>
+      <div class="stack-row">
+        <span class="lbl">Pay</span><span class="nm">Kipkiren Pay<span class="tag-native">M-Pesa native</span></span>
+        <span class="ds">direct Daraja · card fallback</span>
+      </div>
+      <div class="stack-row">
+        <span class="lbl">Identity</span><span class="nm">Identiti</span>
+        <span class="ds">accounts · KYC · merchant verify</span>
+      </div>
+      <div class="stack-row">
+        <span class="lbl">Comms</span><span class="nm">Todoku</span>
+        <span class="ds">confirmations · cart recovery</span>
+      </div>
+      <div class="stack-row">
+        <span class="lbl">Discovery</span><span class="nm">Hakken</span>
+        <span class="ds">geo-indexed product & merchant search</span>
+      </div>
+      <div class="stack-row">
+        <span class="lbl">Last-mile</span><span class="nm">Itafika</span>
+        <span class="ds">delivery & fulfillment hooks</span>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span><b>Domains</b> dukastack.com · dukastack.co.ke</span>
+      <span><b>Date</b> 27 Jun 2026</span>
+      <span><b>Basis</b> SOTA scan, Jun 2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>The thesis</h2></div>
+    <div class="sec-body">
+      <p>Three facts collide in mid-2026, and the space between them is where Dukastack lives.</p>
+
+      <h4>One — composable is the baseline, not the frontier</h4>
+      <p>The MACH pattern (Microservices, API-first, Cloud-native, Headless) has crossed into the mainstream. The MACH Alliance's 2025 reporting puts the average enterprise stack at roughly <strong>61% MACH/composable</strong> by the start of 2026, with the composable-infrastructure market tracking toward <strong>~$28B by 2031</strong> at a &gt;20% CAGR. The architectural argument — best-of-breed swappable components over a monolith — is settled. Building a monolithic commerce platform in 2026 would be building yesterday's product.</p>
+
+      <h4>Two — agentic commerce is the next surface, on rails that miss East Africa</h4>
+      <p>Since September 2025, Stripe and OpenAI's Agentic Commerce Protocol has powered Instant Checkout in ChatGPT; Microsoft Copilot Checkout followed; estimates put AI agents at 10–20% of e-commerce this cycle. The load-bearing detail: <strong>that protocol runs on Stripe, and Stripe does not officially support Kenyan businesses for payment acceptance in 2026.</strong> The agentic wave is structurally bypassing the M-Pesa economy.</p>
+
+      <h4>Three — Kenyan commerce runs on M-Pesa and social, and the tooling fits it badly</h4>
+      <p>Discovery on Instagram/WhatsApp, negotiation in chat, settlement on M-Pesa — marketplaces command only a fraction of digital retail. Yet the global open-source engines (Medusa, Saleor, Vendure) ship with Stripe/Adyen modules and <em>no</em> native M-Pesa. WooCommerce is "free" but needs hosting plus a developer to wire Daraja. Bumpa — which entered Kenya in June 2026 — is a closed SaaS dashboard for micro and social-commerce sellers: useful, but a rented dashboard, not ownable infrastructure others can build on.</p>
+
+      <div class="callout">
+        <p class="k">The gap</p>
+        <p>No one offers a <strong>composable, M-Pesa-native, agentic-ready commerce engine</strong> that growing East African merchants — and the agencies serving them — can build real, ownable storefronts and apps on. The global engines have the architecture but not the rails. The local SaaS tools have the rails but not the architecture or the ownership. Dukastack has both.</p>
+      </div>
+
+      <div class="pull">
+        <p class="k">Positioning, one line</p>
+        <p>Dukastack is the M-Pesa-native commerce engine for the East African real economy — a composable backend where payments, identity, messaging, discovery and last-mile are <em>first-class native modules</em>, licensed as APIs and delivered as productized storefront and app builds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>State of the art</h2></div>
+    <div class="sec-body">
+      <p>The evidence behind the recommendation — composable architecture, the engine landscape, agentic commerce, and the Kenyan payment economics that decide the unit-economics story.</p>
+
+      <h4>Build on, not from — the engine landscape</h4>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>Engine</th><th>Stack</th><th>API</th><th>License & ops</th><th>Best fit</th></tr></thead>
+          <tbody>
+            <tr><td>Medusa v2</td><td>Node / TypeScript</td><td>REST + JS SDK</td><td>MIT; light (Node + Postgres)</td><td>JS/TS teams, custom checkout & marketplace, swappable payment modules</td></tr>
+            <tr><td>Saleor</td><td>Python / Django</td><td>GraphQL-first</td><td>Open core; heavier (Python, Redis, Celery)</td><td>Enterprise, multi-channel, marketing-heavy</td></tr>
+            <tr><td>Vendure</td><td>TypeScript / NestJS</td><td>GraphQL-first</td><td>MIT core + commercial tier</td><td>TS purists, B2B / multi-vendor, strict typing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <p class="k">Recommendation</p>
+        <p>Build Dukastack's engine on <strong>Medusa v2</strong> as the substrate. It is Node/TypeScript — matching the existing KMV stack exactly; its module system makes payment, fulfillment and tax <em>swappable first-class modules</em>, which is precisely how Kipkiren Pay, LipaStack and direct Daraja should plug in; REST + a typed SDK makes storefront builds fast; and it is MIT-licensed and self-hostable on the existing Supabase (eu-west-1) + AWS footprint — <strong>no SaaS rug-pull risk</strong>. Owning the substrate is the moat. Saleor and Vendure are credible but lose on stack-fit and operational weight. Don't build the primitives from scratch — compose them, and spend the engineering on the rails and the agentic surface.</p>
+      </div>
+
+      <h4>Agentic commerce — the defensible angle</h4>
+      <p>The implication isn't "add a chatbot." Catalogs are becoming machine-readable surfaces agents transact against, and the protocols assume Stripe-class rails that don't serve Kenyan merchants. That leaves a clean position: the <strong>M-Pesa-native agentic checkout</strong> — an endpoint where an agent completes a purchase that settles over M-Pesa. A genuinely novel surface here, and a credible 18-month differentiator — roadmap, not day one.</p>
+
+      <h4>Kenyan payment economics — the spread that becomes a product</h4>
+      <p>Direct Daraja sits at roughly <strong>1.0–1.5%</strong> per transaction. Aggregators — Pesapal (~3.5%), IntaSend (~3% M-Pesa / 3.8% cards), Flutterwave, DPO — layer <strong>2.5–3.5%</strong> on top for convenience and card acceptance. Routing M-Pesa natively through Kipkiren Pay / direct Daraja, with Paystack as a card fallback, gives merchants better economics than aggregator-default tooling <em>and</em> creates Dukastack's own transaction-take-rate line.</p>
+
+      <h4>Competitive read</h4>
+      <ul>
+        <li><strong>Bumpa</strong> — closest audience, different kind: a closed SaaS dashboard for micro/social sellers, not an ownable composable engine. Dukastack wins the <em>graduating</em> merchant and the agency, not the WhatsApp vendor.</li>
+        <li><strong>Shopify (via aggregator M-Pesa)</strong> — strong product, foreign-priced and foreign-hosted with M-Pesa bolted on; weak on local ownership and unit economics.</li>
+        <li><strong>WooCommerce</strong> — ownable but WordPress-centric, no native M-Pesa, real developer cost. Dukastack is the API-native answer to the same "I want to own my store" instinct.</li>
+        <li><strong>Global engines</strong> — the substrate, not the competitor. The value is the rails, the localization, and the delivered builds.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Persona</h2></div>
+    <div class="sec-body">
+      <div class="persona">
+        <p class="role">Primary · the graduating merchant</p>
+        <h3>Njeri</h3>
+        <p>Runs a growing apparel / home / beauty brand in Nairobi, ~KES 0.8–6M/year. Started on Instagram and WhatsApp, takes payment by M-Pesa Till, tracks orders in a notebook. She has outgrown the chaos — invisible abandoned carts, untrustworthy stock, no real checkout — but Shopify feels foreign and costly, WooCommerce needs a developer she can't manage, and Bumpa feels like renting someone else's dashboard. <strong>She wants a real, branded, ownable store where M-Pesa just works and orders and stock live in one place.</strong> She measures success in fewer lost sales and time back — and doesn't want to think about hosting or "headless."</p>
+      </div>
+      <div class="persona">
+        <p class="role">Secondary · the agency / developer partner</p>
+        <h3>Brian</h3>
+        <p>Freelance dev or small Nairobi studio building stores for SME clients. Today every project means re-plumbing Daraja, fighting WordPress, and quoting weeks of integration. <strong>He wants a commerce backend with M-Pesa, identity, messaging and delivery already solved, a clean API and SDK, and freedom to design any storefront on top</strong> — so he ships client stores in days and stops maintaining payment plumbing. He is also a distribution channel: every agency on Dukastack multiplies merchant reach.</p>
+      </div>
+      <p style="font-size:14px;color:var(--muted)"><em>A third persona — the multi-vendor marketplace operator — emerges once split-payments land. Not an MVP target.</em></p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Product</h2></div>
+    <div class="sec-body">
+      <p>Dukastack is a <strong>composable commerce engine delivered two ways</strong>: as licensable APIs/SDK (platform) and as productized storefront-and-app builds on top of it (services). The engine is the moat; services prove it and fund the runway.</p>
+
+      <h4>The commerce core</h4>
+      <p>Built on the Medusa v2 substrate: catalog & products, variants & inventory, cart, checkout, orders, customers, pricing & promotions, multi-currency & regions, admin dashboard, REST API + typed JS SDK.</p>
+
+      <h4>The native rails — what makes it East African</h4>
+      <ul>
+        <li><strong>Payments — M-Pesa native.</strong> Direct Daraja / Kipkiren Pay as the default rail (best unit economics); LipaStack and Paystack as card / fallback. On-site STK-push checkout that never leaves the store; retries and partial refunds handled. <em>No aggregator markup as the default path.</em></li>
+        <li><strong>Identity (Identiti).</strong> Customer accounts, KYC where needed, merchant verification.</li>
+        <li><strong>Messaging (Todoku).</strong> Order confirmations, abandoned-cart recovery, delivery updates over SMS/WhatsApp — conversational commerce as a native capability.</li>
+        <li><strong>Discovery (Hakken).</strong> Geo-indexed product/merchant discovery for storefronts and future marketplace surfaces.</li>
+        <li><strong>Last-mile (Itafika).</strong> Delivery and fulfillment hooks for the realities of Nairobi logistics.</li>
+        <li><strong>Agentic surface (roadmap).</strong> An M-Pesa-native, ACP-equivalent checkout endpoint so AI agents can transact against Dukastack catalogs.</li>
+      </ul>
+
+      <h4>The delivery layer</h4>
+      <p>Reference storefront themes (Next.js), a merchant admin, and the productized-build service that turns the engine into a live, branded store or app for a client.</p>
+
+      <div class="callout">
+        <p class="k">What Dukastack is not</p>
+        <p>Not another social-commerce dashboard, not a WordPress plugin, not a closed SaaS the merchant can never leave. It is <strong>ownable commerce infrastructure with the local rails solved.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2>Definition of Done</h2></div>
+    <div class="sec-body">
+      <p>The MVP is <strong>Done</strong> when all of the following hold. DoD is the shippability contract — anything not listed is explicitly post-MVP.</p>
+
+      <h4>Product / functional</h4>
+      <ul>
+        <li>A merchant builds a catalog (products, variants, prices, stock) via admin without engineering help.</li>
+        <li>A customer completes an on-site checkout that settles over M-Pesa via STK push, with confirmation.</li>
+        <li>Failed/retried STK pushes and partial refunds are handled gracefully — no orphaned orders.</li>
+        <li>Orders, inventory and customers are accurate in one admin view; stock decrements on order.</li>
+        <li>Order confirmation + at least one abandoned-cart message fire automatically over SMS/WhatsApp.</li>
+        <li>Card fallback (Paystack) works for at least one non-M-Pesa path.</li>
+      </ul>
+
+      <h4>Engineering / non-functional</h4>
+      <ul>
+        <li>Engine self-hosted on KMV infra (Supabase eu-west-1 + AWS), reproducible from a versioned Reboot Pack.</li>
+        <li>Public REST API + typed JS SDK documented well enough for Brian to build a storefront unaided.</li>
+        <li>M-Pesa reconciliation automated and auditable — finance can tie settlement to orders.</li>
+        <li>Storefront meets a Core-Web-Vitals floor on a mid-range Android over Kenyan mobile networks.</li>
+        <li>Quality floor: responsive, visible keyboard focus, graceful empty/error states, reduced-motion respected.</li>
+        <li>Regulatory posture documented: CBK/NPS for the payment path, DPA 2019 / ODPC for customer data.</li>
+      </ul>
+
+      <h4>Commercial</h4>
+      <ul>
+        <li>At least <strong>two live pilot merchants</strong> transacting real M-Pesa volume (KMV-portfolio merchants count).</li>
+        <li>A monetization mechanism is live and instrumented — at minimum the transaction take-rate is metered, even at zero.</li>
+        <li>Reconciliation, support and refund workflows exist as runbooks, not heroics.</li>
+      </ul>
+
+      <div class="donetest">
+        <p class="k">The single Done test</p>
+        <p>A real Nairobi merchant who is <em>not</em> an engineer takes a real customer order, the customer pays on M-Pesa without leaving the store, the money reconciles, and the merchant sees it — repeatedly, without Dukastack staff touching the transaction.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">06</span><h2>MVP</h2></div>
+    <div class="sec-body">
+      <p><strong>Objective:</strong> prove the engine end-to-end on real M-Pesa volume with non-technical merchants, and produce two reference cases. Scope is ruthlessly narrow.</p>
+
+      <h4>In scope — the thin slice</h4>
+      <ul>
+        <li>Medusa v2 engine, self-hosted, with the <strong>Kipkiren Pay / direct-Daraja M-Pesa module</strong> as the default checkout rail.</li>
+        <li>One opinionated, fast, mobile-first <strong>reference storefront theme</strong> (Next.js) a catalog drops into — no per-merchant bespoke design yet.</li>
+        <li>Merchant <strong>admin</strong> for catalog, inventory, orders.</li>
+        <li><strong>Todoku</strong> order-confirmation + one abandoned-cart message.</li>
+        <li>One <strong>card fallback</strong> (Paystack).</li>
+        <li>Automated <strong>M-Pesa reconciliation</strong> + basic financial visibility.</li>
+        <li><strong>2–3 design-partner merchants</strong> seeded from the KMV portfolio (e.g. a kaLunch / Lunch Drop merchant, a Sherehe-adjacent vendor, a Sabaki buyer-facing store) — dogfooded internally before sold externally.</li>
+      </ul>
+
+      <h4>Out of scope — post-MVP</h4>
+      <ul>
+        <li>Self-serve sign-up / open API tier — services-led onboarding only at first.</li>
+        <li>Bespoke per-merchant theming at scale.</li>
+        <li>Multi-vendor / marketplace splits and disbursements.</li>
+        <li>The agentic-checkout endpoint — <em>but architect the catalog so it isn't blocked later.</em></li>
+        <li>White-label agency program; full Identiti KYC, Hakken discovery, Itafika logistics depth — hook the interfaces, defer the depth.</li>
+      </ul>
+
+      <div class="callout">
+        <p class="k">Why this slice</p>
+        <p>It is the smallest thing that tests the only assumptions that can kill the company — <strong>can a non-technical merchant run real M-Pesa commerce on this, and does the native-rail economic story hold under real volume?</strong> Everything else is sequencing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">07</span><h2>Monetization</h2></div>
+    <div class="sec-body">
+      <p>Four streams, sequenced so the compounding one — the transaction take-rate — is instrumented from the start even while it's free.</p>
+      <ol>
+        <li><strong>Platform / engine licensing (recurring).</strong> Tiered subscription for the hosted engine + API/SDK access — Starter (single growing merchant), Growth (higher limits, more rails, priority support), Engine/Agency (API access, multiple stores, white-label). Anchor value against the <em>true</em> cost of WooCommerce + developer + aggregator, where Dukastack is cheaper <em>and</em> ownable.</li>
+        <li><strong>Productized services (project + retainer).</strong> "Store-in-a-fortnight" and app builds on the engine — fixed-scope launches and care retainers. Funds runway, proves the engine, generates references. Productize tightly so services don't become a bespoke time sink.</li>
+        <li><strong>Transaction take-rate (recurring, compounding).</strong> A thin basis-point fee on M-Pesa-native checkout via Kipkiren Pay / LipaStack. Because the native rail undercuts aggregators (≈1–1.5% Daraja vs ≈3.5%), Dukastack can take a margin <em>and still leave the merchant better off than their status quo</em>. This is the line that scales with GMV, not headcount. Meter it from MVP even at zero.</li>
+        <li><strong>Module & marketplace add-ons (later).</strong> Premium modules (Hakken discovery, Itafika logistics, multi-vendor splits, the agentic surface) as upgrades, and eventually a marketplace of agency-built extensions.</li>
+      </ol>
+      <div class="callout">
+        <p class="k">The economic logic</p>
+        <p>Services and platform fees pay the bills early; the transaction take-rate is the asset that compounds. Pricing stays legible to Njeri ("cheaper, and you own it") and to Brian ("the plumbing is solved").</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">08</span><h2>Go-to-market</h2></div>
+    <div class="sec-body">
+      <p>A wedge-and-widen motion. Lead with the two uncontested things: <strong>M-Pesa-native economics</strong> and <strong>ownership</strong>.</p>
+
+      <h4>Phase 0 · Dogfood (now → MVP)</h4>
+      <p>Stand up 2–3 design-partner merchants from inside the KMV portfolio — a structural advantage few competitors have. KMV already operates consumer products (kaLunch / Lunch Drop, Sherehe, Sabaki, NightPulse) that need a commerce layer. Dukastack becomes that layer, on real M-Pesa volume, before a single external sale — de-risking the engine and seeding references.</p>
+
+      <h4>Phase 1 · Services-led merchant wedge (MVP → ~6 mo)</h4>
+      <p>Sell "store-in-a-fortnight" to graduating Nairobi merchants (Njeri) — apparel, home, beauty, specialty food. Hand-onboard; the engine is underneath, the deliverable is a live branded store that owns its checkout. Win on: M-Pesa works on-site, better fees, and they own it. Source through the social channels merchants already live in. Target 15–30 paying merchants with public, quotable results.</p>
+
+      <h4>Phase 2 · Platform + agency channel (~6–12 mo)</h4>
+      <p>Open a lighter-touch tier and launch the <strong>agency/developer (Brian) program</strong>: API, SDK, white-label rights, revenue share. Each agency carries Dukastack to a portfolio of merchants Dukastack never has to sell to directly — the inflection from linear (services) to leveraged (platform) growth.</p>
+
+      <h4>Phase 3 · Differentiated surfaces (12 mo+)</h4>
+      <p>Ship the <strong>M-Pesa-native agentic checkout</strong> and multi-vendor modules. Position Dukastack as the only engine that lets East African merchants be <em>bought from by AI agents</em> and settle on M-Pesa — a story no incumbent can tell while Stripe-class rails exclude Kenyan acceptance. Consider EAC expansion (Tanzania, Uganda, Rwanda) where ownable, mobile-money-native commerce infrastructure is equally absent.</p>
+
+      <div class="callout">
+        <p class="k">Messaging spine</p>
+        <p><strong>To Njeri:</strong> "Your own store. M-Pesa just works. You keep more of every sale."<br>
+        <strong>To Brian:</strong> "The commerce backend with M-Pesa, identity, messaging and delivery already solved. Ship client stores in days."<br>
+        <strong>To the market:</strong> "Composable, M-Pesa-native commerce infrastructure for the East African real economy."</p>
+      </div>
+      <p style="font-size:14px;color:var(--muted)"><em>Avoid: competing with Bumpa for the WhatsApp micro-seller (wrong customer, race to the bottom), and letting services sprawl into bespoke work that doesn't harden the engine.</em></p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <div class="sec-head"><span class="sec-num">09</span><h2>Decisions to lock</h2></div>
+    <div class="sec-body">
+      <ol>
+        <li><strong>Engine substrate:</strong> adopt Medusa v2; build the M-Pesa module first.</li>
+        <li><strong>Default payment rail:</strong> direct Daraja / Kipkiren Pay as default, Paystack as card fallback — this <em>is</em> the unit-economics pitch; protect it.</li>
+        <li><strong>First customers:</strong> KMV-internal merchants as Phase 0 design partners — confirm which 2–3.</li>
+        <li><strong>Business model:</strong> platform + productized services from day one; take-rate metered from MVP even at zero.</li>
+        <li><strong>Roadmap:</strong> architect the catalog now so the agentic-checkout surface is unblocked later.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>Prepared as a state-of-the-art-informed strategy pack. Figures attributed to the MACH Alliance (2025 Enterprise Technology Report), commercetools, Swell, Stripe, Statista (via Pesapal), and Kenyan payments/market reporting current to June 2026. Vendor and market specifics shift quickly — treat quantitative claims as directional.</p>
+  </footer>
+
+</main>
+</body>
+</html>
