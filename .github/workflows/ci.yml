@@ -42,7 +42,10 @@ jobs:
   deploy-staging:
     name: Deploy staging
     needs: verify
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # Opt-in: set repo variable STAGING_ENABLED=true once Supabase + Railway
+    # secrets are configured. Until then this job is skipped (not failed), so the
+    # verify job alone determines CI status.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.STAGING_ENABLED == 'true'
     runs-on: ubuntu-latest
     environment: staging
     steps:
