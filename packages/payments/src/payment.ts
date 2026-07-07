@@ -141,7 +141,9 @@ export function applyRefund(
   clock: Clock,
 ): Result<Payment, DomainError> {
   if (payment.status !== "paid" && payment.status !== "partially_refunded") {
-    return err(new ConflictError("Only a settled payment can be refunded", { status: payment.status }));
+    return err(
+      new ConflictError("Only a settled payment can be refunded", { status: payment.status }),
+    );
   }
   if (!refund.amount.isPositive) {
     return err(new ValidationError("Refund amount must be positive"));

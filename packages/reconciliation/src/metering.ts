@@ -8,7 +8,11 @@ import type { FeeRecord } from "./types.js";
  * `bps = 0` — so the moment pricing turns on (Phase 1, FEE-1) the plumbing,
  * reporting and history already exist and nothing else has to change.
  */
-export function meterTakeRate(payment: Payment, feeBps: number, clock: Clock = systemClock): FeeRecord {
+export function meterTakeRate(
+  payment: Payment,
+  feeBps: number,
+  clock: Clock = systemClock,
+): FeeRecord {
   const gross = payment.amount;
   const fee = gross.percentageBps(feeBps);
   const net = gross.subtract(fee);

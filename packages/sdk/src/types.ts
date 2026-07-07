@@ -35,12 +35,7 @@ export interface ProductDTO {
 }
 
 export type PaymentStatus =
-  | "pending"
-  | "processing"
-  | "paid"
-  | "failed"
-  | "partially_refunded"
-  | "refunded";
+  "pending" | "processing" | "paid" | "failed" | "partially_refunded" | "refunded";
 
 export interface RefundDTO {
   readonly id: string;

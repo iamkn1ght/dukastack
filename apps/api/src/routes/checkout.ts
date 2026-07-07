@@ -29,7 +29,8 @@ export function registerCheckoutRoutes(app: FastifyInstance, deps: RouteDeps): v
 
       const idempotencyHeader = request.headers["idempotency-key"];
       const idempotencyKey =
-        body.idempotencyKey ?? (Array.isArray(idempotencyHeader) ? idempotencyHeader[0] : idempotencyHeader);
+        body.idempotencyKey ??
+        (Array.isArray(idempotencyHeader) ? idempotencyHeader[0] : idempotencyHeader);
 
       const res = await checkout.createCheckout({
         merchantId: body.merchantId,

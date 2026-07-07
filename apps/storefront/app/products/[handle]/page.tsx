@@ -20,7 +20,14 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
 
   return (
     <div className="wrap" style={{ padding: "20px 20px 64px" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 20,
+        }}
+      >
         <Link href="/" className="btn btn--ghost" style={{ minHeight: 40, padding: "6px 12px" }}>
           ← Back
         </Link>
@@ -29,7 +36,13 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
 
       <div style={{ display: "grid", gap: 28, gridTemplateColumns: "1fr", alignItems: "start" }}>
         <div
-          style={{ aspectRatio: "1 / 1", background: "var(--line-soft)", borderRadius: 4, overflow: "hidden", maxWidth: 520 }}
+          style={{
+            aspectRatio: "1 / 1",
+            background: "var(--line-soft)",
+            borderRadius: 4,
+            overflow: "hidden",
+            maxWidth: 520,
+          }}
         >
           {product.images[0] ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -45,7 +58,9 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
 
         <div style={{ maxWidth: 520 }}>
           <p className="eyebrow">{store.merchantName}</p>
-          <h1 style={{ fontSize: "clamp(26px,5vw,38px)", margin: "6px 0 12px" }}>{product.title}</h1>
+          <h1 style={{ fontSize: "clamp(26px,5vw,38px)", margin: "6px 0 12px" }}>
+            {product.title}
+          </h1>
           {product.description && (
             <p style={{ color: "var(--ink-soft)", marginBottom: 20 }}>{product.description}</p>
           )}

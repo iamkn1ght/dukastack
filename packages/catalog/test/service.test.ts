@@ -10,7 +10,12 @@ import {
 function makeService(clock = new FixedClock(1_700_000_000_000)) {
   const products = new InMemoryProductRepository();
   const inventory = new InMemoryInventoryRepository();
-  return { service: new CatalogService({ products, inventory, clock }), products, inventory, clock };
+  return {
+    service: new CatalogService({ products, inventory, clock }),
+    products,
+    inventory,
+    clock,
+  };
 }
 
 const njeriTee = {

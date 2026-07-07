@@ -6,7 +6,11 @@ import type {
   ProductRepository,
 } from "./ports.js";
 import type { InventoryItem, InventoryReservation, Product, ProductVariant } from "./types.js";
-import { commit as commitPure, release as releasePure, reserve as reservePure } from "./inventory.js";
+import {
+  commit as commitPure,
+  release as releasePure,
+  reserve as reservePure,
+} from "./inventory.js";
 
 /**
  * In-memory reference implementations. JavaScript's single-threaded event loop
@@ -31,7 +35,9 @@ export class InMemoryProductRepository implements ProductRepository {
     return null;
   }
 
-  async findVariant(variantId: string): Promise<{ product: Product; variant: ProductVariant } | null> {
+  async findVariant(
+    variantId: string,
+  ): Promise<{ product: Product; variant: ProductVariant } | null> {
     for (const p of this.byId.values()) {
       const variant = p.variants.find((v) => v.id === variantId);
       if (variant) return { product: p, variant };
@@ -46,7 +52,10 @@ export class InMemoryProductRepository implements ProductRepository {
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
     const start = query.cursor ? all.findIndex((p) => p.id > query.cursor!) : 0;
-    const slice = all.slice(start < 0 ? all.length : start, (start < 0 ? all.length : start) + query.limit);
+    const slice = all.slice(
+      start < 0 ? all.length : start,
+      (start < 0 ? all.length : start) + query.limit,
+    );
     const nextCursor = slice.length === query.limit ? (slice.at(-1)?.id ?? null) : null;
     return { items: slice, nextCursor };
   }

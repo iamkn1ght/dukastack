@@ -17,7 +17,14 @@ import {
   type Result,
 } from "@dukastack/core";
 import type { IdempotencyStore } from "./idempotency.js";
-import { applyRefund, createPayment, markFailed, markPaid, markProcessing, refundableRemaining } from "./payment.js";
+import {
+  applyRefund,
+  createPayment,
+  markFailed,
+  markPaid,
+  markProcessing,
+  refundableRemaining,
+} from "./payment.js";
 import type { PaymentProvider } from "./provider.js";
 import type { CallbackInput } from "./provider.js";
 import type { PaymentRepository } from "./repository.js";
@@ -66,7 +73,12 @@ export type CallbackOutcome =
   | { readonly status: "ignored_replay" }
   | { readonly status: "already_processed"; readonly payment: Payment };
 
-const DEFAULT_RETRY: RetryOptions = { retries: 2, baseDelayMs: 250, maxDelayMs: 2000, jitter: true };
+const DEFAULT_RETRY: RetryOptions = {
+  retries: 2,
+  baseDelayMs: 250,
+  maxDelayMs: 2000,
+  jitter: true,
+};
 const DEFAULT_IDEMPOTENCY_TTL_MS = 24 * 60 * 60_000;
 const DEFAULT_REPLAY_TTL_MS = 72 * 60 * 60_000;
 
@@ -119,7 +131,9 @@ export class PaymentService {
     if (!claim.claimed) {
       const existing = await this.deps.repo.findByOrderId(input.orderId);
       if (existing) return ok(existing);
-      return err(new ConflictError("Duplicate checkout in progress", { key: input.idempotencyKey }));
+      return err(
+        new ConflictError("Duplicate checkout in progress", { key: input.idempotencyKey }),
+      );
     }
 
     // 2. Create + persist the pending payment.
@@ -148,7 +162,10 @@ export class PaymentService {
       ...(input.customerEmail !== undefined ? { customerEmail: input.customerEmail } : {}),
       ...(input.metadata !== undefined ? { metadata: input.metadata } : {}),
     };
-    const initiated = await withRetry((): Promise<Result<InitiateOk, DomainError>> => provider.initiate(intent), this.retry);
+    const initiated = await withRetry(
+      (): Promise<Result<InitiateOk, DomainError>> => provider.initiate(intent),
+      this.retry,
+    );
 
     if (!initiated.ok) {
       const failed = markFailed(payment, { resultDesc: initiated.error.message }, this.clock);
@@ -187,7 +204,10 @@ export class PaymentService {
 
     const verified = provider.verifyCallback(input);
     if (!verified.ok) {
-      this.logger.warn("callback.rejected", { provider: providerName, reason: verified.error.code });
+      this.logger.warn("callback.rejected", {
+        provider: providerName,
+        reason: verified.error.code,
+      });
       return verified;
     }
 
@@ -208,7 +228,11 @@ export class PaymentService {
     }
 
     // Idempotent settlement — if we already resolved this payment, do nothing.
-    if (payment.status === "paid" || payment.status === "refunded" || payment.status === "partially_refunded") {
+    if (
+      payment.status === "paid" ||
+      payment.status === "refunded" ||
+      payment.status === "partially_refunded"
+    ) {
       return ok({ status: "already_processed", payment });
     }
     if (payment.status === "failed") {
@@ -267,7 +291,9 @@ export class PaymentService {
     const payment = await this.deps.repo.findById(paymentId);
     if (!payment) return err(new NotFoundError("Payment", paymentId));
     if (payment.status !== "processing") {
-      return err(new ConflictError("Only a processing payment can be retried", { status: payment.status }));
+      return err(
+        new ConflictError("Only a processing payment can be retried", { status: payment.status }),
+      );
     }
     const provider = this.provider(payment.provider);
     if (!provider) return err(new ProviderError(`Unknown provider: ${payment.provider}`));
@@ -280,7 +306,10 @@ export class PaymentService {
       description: "Retry payment",
       ...(payment.customerMsisdn !== undefined ? { customerMsisdn: payment.customerMsisdn } : {}),
     };
-    const res = await withRetry((): Promise<Result<InitiateOk, DomainError>> => provider.initiate(intent), this.retry);
+    const res = await withRetry(
+      (): Promise<Result<InitiateOk, DomainError>> => provider.initiate(intent),
+      this.retry,
+    );
     if (!res.ok) return res;
     const processing = markProcessing(payment, res.value.providerRef, this.clock);
     if (!processing.ok) return processing;
@@ -297,7 +326,9 @@ export class PaymentService {
     const payment = await this.deps.repo.findById(paymentId);
     if (!payment) return err(new NotFoundError("Payment", paymentId));
     if (payment.status !== "paid" && payment.status !== "partially_refunded") {
-      return err(new ConflictError("Only a settled payment can be refunded", { status: payment.status }));
+      return err(
+        new ConflictError("Only a settled payment can be refunded", { status: payment.status }),
+      );
     }
     if (amount.compare(refundableRemaining(payment)) > 0) {
       return err(
@@ -315,7 +346,9 @@ export class PaymentService {
       payment,
       amount,
       ...(opts.reason !== undefined ? { reason: opts.reason } : {}),
-      ...(opts.destinationMsisdn !== undefined ? { destinationMsisdn: opts.destinationMsisdn } : {}),
+      ...(opts.destinationMsisdn !== undefined
+        ? { destinationMsisdn: opts.destinationMsisdn }
+        : {}),
     });
     if (!result.ok) return result;
 
@@ -360,11 +393,19 @@ export class PaymentService {
     if (!refund) return err(new NotFoundError("Refund", providerRef));
     if (refund.status !== "processing") return ok(payment); // already finalized
 
-    const updated: Refund = { ...refund, status: success ? "succeeded" : "failed", updatedAt: this.clock.now() };
+    const updated: Refund = {
+      ...refund,
+      status: success ? "succeeded" : "failed",
+      updatedAt: this.clock.now(),
+    };
     const others = payment.refunds.filter((r) => r.id !== refund.id);
 
     if (!success) {
-      const next: Payment = { ...payment, refunds: [...others, updated], updatedAt: this.clock.now() };
+      const next: Payment = {
+        ...payment,
+        refunds: [...others, updated],
+        updatedAt: this.clock.now(),
+      };
       await this.deps.repo.save(next);
       return ok(next);
     }

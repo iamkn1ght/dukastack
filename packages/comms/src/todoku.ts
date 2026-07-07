@@ -1,4 +1,11 @@
-import { ProviderError, err, ok, type DomainError, type HttpClient, type Result } from "@dukastack/core";
+import {
+  ProviderError,
+  err,
+  ok,
+  type DomainError,
+  type HttpClient,
+  type Result,
+} from "@dukastack/core";
 import type { MessageResult, MessageSender, OutboundMessage, SendOnceGuard } from "./types.js";
 
 export interface TodokuConfig {
@@ -44,7 +51,9 @@ export class TodokuSender implements MessageSender {
       return err(new ProviderError("Todoku upstream error", { retryable: true }));
     }
     if (res.value.status >= 400) {
-      return err(new ProviderError("Todoku rejected the message", { details: { status: res.value.status } }));
+      return err(
+        new ProviderError("Todoku rejected the message", { details: { status: res.value.status } }),
+      );
     }
     let parsed: TodokuResponse | null = null;
     try {

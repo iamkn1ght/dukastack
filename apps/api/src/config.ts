@@ -82,13 +82,19 @@ export interface AppConfig {
       | undefined;
   };
   readonly paystack: { readonly secretKey: string; readonly publicKey: string } | undefined;
-  readonly todoku: { readonly apiBase: string; readonly apiKey: string; readonly defaultSender: string };
+  readonly todoku: {
+    readonly apiBase: string;
+    readonly apiKey: string;
+    readonly defaultSender: string;
+  };
 }
 
 export function loadConfig(source: NodeJS.ProcessEnv = process.env): AppConfig {
   const parsed = EnvSchema.safeParse(source);
   if (!parsed.success) {
-    const issues = parsed.error.issues.map((i) => `  - ${i.path.join(".")}: ${i.message}`).join("\n");
+    const issues = parsed.error.issues
+      .map((i) => `  - ${i.path.join(".")}: ${i.message}`)
+      .join("\n");
     throw new Error(`Invalid environment configuration:\n${issues}`);
   }
   const e = parsed.data;

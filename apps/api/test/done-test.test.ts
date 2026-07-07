@@ -32,7 +32,9 @@ describe("The Done Test — unattended, repeatable", () => {
         merchantId: "mch_pilot",
         title: "Beaded Sandals",
         status: "active",
-        variants: [{ sku: "BS-40", title: "Size 40", priceMajor: 2500, currency: "KES", initialStock: 100 }],
+        variants: [
+          { sku: "BS-40", title: "Size 40", priceMajor: 2500, currency: "KES", initialStock: 100 },
+        ],
       },
     });
     const variantId = seed.json().product.variants[0].id as string;

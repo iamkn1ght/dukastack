@@ -22,15 +22,13 @@ async function seedProduct(app: Awaited<ReturnType<typeof makeTestApp>>["app"], 
 
 /** Queue the OAuth token + STK push responses Daraja would return. */
 function queueStk(http: MockHttpClient, checkoutRequestId = "chk_777") {
-  http
-    .push({ access_token: "tok_abc", expires_in: "3599" })
-    .push({
-      MerchantRequestID: "mr_1",
-      CheckoutRequestID: checkoutRequestId,
-      ResponseCode: "0",
-      ResponseDescription: "Success",
-      CustomerMessage: "Enter PIN",
-    });
+  http.push({ access_token: "tok_abc", expires_in: "3599" }).push({
+    MerchantRequestID: "mr_1",
+    CheckoutRequestID: checkoutRequestId,
+    ResponseCode: "0",
+    ResponseDescription: "Success",
+    CustomerMessage: "Enter PIN",
+  });
 }
 
 describe("Dukastack API — end to end", () => {
@@ -189,7 +187,11 @@ describe("Dukastack API — end to end", () => {
     const res = await app.inject({
       method: "POST",
       url: "/v1/products",
-      payload: { merchantId: "m", title: "x", variants: [{ sku: "s", title: "t", priceMajor: 1, currency: "KES" }] },
+      payload: {
+        merchantId: "m",
+        title: "x",
+        variants: [{ sku: "s", title: "t", priceMajor: 1, currency: "KES" }],
+      },
     });
     expect(res.statusCode).toBe(401);
     await app.close();
@@ -198,7 +200,11 @@ describe("Dukastack API — end to end", () => {
   it("validates checkout input (400 on bad body)", async () => {
     const http = new MockHttpClient();
     const { app } = await makeTestApp(http);
-    const res = await app.inject({ method: "POST", url: "/v1/checkout", payload: { merchantId: "m" } });
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/checkout",
+      payload: { merchantId: "m" },
+    });
     expect(res.statusCode).toBe(400);
     expect(res.json().error.code).toBe("VALIDATION");
     await app.close();

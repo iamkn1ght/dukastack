@@ -39,8 +39,7 @@ export async function buildApp(
   // DATABASE_URL is set; else in-memory. The pool is closed on shutdown.
   let effectiveOverrides = overrides;
   if (!overrides.db && config.databaseUrl) {
-    const ssl =
-      config.env === "production" || /supabase|sslmode=require/.test(config.databaseUrl);
+    const ssl = config.env === "production" || /supabase|sslmode=require/.test(config.databaseUrl);
     const created = createDb({ connectionString: config.databaseUrl, ssl });
     if (process.env.MIGRATE_ON_BOOT === "true") {
       const ran = await runMigrations(created.db);

@@ -14,13 +14,19 @@ export interface QueryResult<T> {
  * mappers — never as lossy JS numbers.
  */
 export interface Db {
-  query<T = Record<string, unknown>>(sql: string, params?: readonly unknown[]): Promise<QueryResult<T>>;
+  query<T = Record<string, unknown>>(
+    sql: string,
+    params?: readonly unknown[],
+  ): Promise<QueryResult<T>>;
   /** Run `fn` inside a single transaction (BEGIN/COMMIT, ROLLBACK on throw). */
   tx<T>(fn: (db: Db) => Promise<T>): Promise<T>;
 }
 
 interface Queryable {
-  query(sql: string, params?: readonly unknown[]): Promise<{ rows: unknown[]; rowCount: number | null }>;
+  query(
+    sql: string,
+    params?: readonly unknown[],
+  ): Promise<{ rows: unknown[]; rowCount: number | null }>;
 }
 
 /** `Db` over a pg Pool or a pooled client (for transactions). */

@@ -43,7 +43,10 @@ class StubProvider implements PaymentProvider {
 
   async initiate(): Promise<Result<InitiateResult, DomainError>> {
     this.initiateCount += 1;
-    return this.initiations.shift() ?? ok({ providerRef: `chk_${this.initiateCount}`, outcome: "processing" });
+    return (
+      this.initiations.shift() ??
+      ok({ providerRef: `chk_${this.initiateCount}`, outcome: "processing" })
+    );
   }
 
   verifyCallback(input: CallbackInput): Result<void, DomainError> {
@@ -111,7 +114,10 @@ const checkoutInput = {
   customerMsisdn: msisdn,
 };
 
-const callback = (payment: Payment, over: Partial<Record<string, unknown>> = {}): CallbackInput => ({
+const callback = (
+  payment: Payment,
+  over: Partial<Record<string, unknown>> = {},
+): CallbackInput => ({
   rawBody: JSON.stringify({
     providerRef: payment.providerRef,
     outcome: "success",

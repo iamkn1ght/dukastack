@@ -35,7 +35,9 @@ export const CheckoutSchema = z.object({
   merchantName: z.string().min(1).max(120),
   method: z.enum(["mpesa", "paystack"]),
   lines: z
-    .array(z.object({ variantId: z.string().min(1), quantity: z.number().int().positive().max(1000) }))
+    .array(
+      z.object({ variantId: z.string().min(1), quantity: z.number().int().positive().max(1000) }),
+    )
     .min(1)
     .max(100),
   // Storefront supplies a raw phone; the server normalizes to MSISDN.

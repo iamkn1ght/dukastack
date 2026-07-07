@@ -1,7 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { FixedClock, Money, normalizeMsisdn, unwrap } from "@dukastack/core";
 import { DarajaProvider, darajaTimestamp, stkPassword, type PaymentIntent } from "../src/index.js";
-import { MockHttpClient, darajaConfig, darajaSuccessCallback, darajaFailedCallback } from "./_helpers.ts";
+import {
+  MockHttpClient,
+  darajaConfig,
+  darajaSuccessCallback,
+  darajaFailedCallback,
+} from "./_helpers.ts";
 
 const clock = new FixedClock(Date.UTC(2026, 6, 3, 9, 15, 0)); // 2026-07-03 09:15:00 UTC
 const msisdn = unwrap(normalizeMsisdn("0712345678"));
@@ -33,15 +38,13 @@ describe("Daraja helpers", () => {
 
 describe("DarajaProvider.initiate (PAY-1, PAY-2)", () => {
   it("authenticates, pushes STK, and returns the CheckoutRequestID", async () => {
-    const http = new MockHttpClient()
-      .push({ access_token: "tok_abc", expires_in: "3599" })
-      .push({
-        MerchantRequestID: "mr_1",
-        CheckoutRequestID: "chk_777",
-        ResponseCode: "0",
-        ResponseDescription: "Success. Request accepted for processing",
-        CustomerMessage: "Enter your M-Pesa PIN",
-      });
+    const http = new MockHttpClient().push({ access_token: "tok_abc", expires_in: "3599" }).push({
+      MerchantRequestID: "mr_1",
+      CheckoutRequestID: "chk_777",
+      ResponseCode: "0",
+      ResponseDescription: "Success. Request accepted for processing",
+      CustomerMessage: "Enter your M-Pesa PIN",
+    });
     const provider = new DarajaProvider(darajaConfig, http, clock);
 
     const res = await provider.initiate(intent());
@@ -62,8 +65,20 @@ describe("DarajaProvider.initiate (PAY-1, PAY-2)", () => {
   it("reuses the cached OAuth token across calls", async () => {
     const http = new MockHttpClient()
       .push({ access_token: "tok_abc", expires_in: "3599" })
-      .push({ MerchantRequestID: "m", CheckoutRequestID: "chk_1", ResponseCode: "0", ResponseDescription: "ok", CustomerMessage: "ok" })
-      .push({ MerchantRequestID: "m", CheckoutRequestID: "chk_2", ResponseCode: "0", ResponseDescription: "ok", CustomerMessage: "ok" });
+      .push({
+        MerchantRequestID: "m",
+        CheckoutRequestID: "chk_1",
+        ResponseCode: "0",
+        ResponseDescription: "ok",
+        CustomerMessage: "ok",
+      })
+      .push({
+        MerchantRequestID: "m",
+        CheckoutRequestID: "chk_2",
+        ResponseCode: "0",
+        ResponseDescription: "ok",
+        CustomerMessage: "ok",
+      });
     const provider = new DarajaProvider(darajaConfig, http, clock);
     await provider.initiate(intent());
     await provider.initiate(intent());
@@ -80,9 +95,11 @@ describe("DarajaProvider.initiate (PAY-1, PAY-2)", () => {
   });
 
   it("maps a Daraja rejection to a ProviderError", async () => {
-    const http = new MockHttpClient()
-      .push({ access_token: "tok", expires_in: "3599" })
-      .push({ requestId: "r", errorCode: "400.002.02", errorMessage: "Bad Request - Invalid Amount" });
+    const http = new MockHttpClient().push({ access_token: "tok", expires_in: "3599" }).push({
+      requestId: "r",
+      errorCode: "400.002.02",
+      errorMessage: "Bad Request - Invalid Amount",
+    });
     const provider = new DarajaProvider(darajaConfig, http, clock);
     const res = await provider.initiate(intent());
     expect(res.ok).toBe(false);
@@ -103,7 +120,9 @@ describe("DarajaProvider.verifyCallback (PAY-7)", () => {
   });
 
   it("rejects a forged or missing token", () => {
-    expect(provider.verifyCallback({ rawBody: "{}", headers: {}, pathToken: "wrong" }).ok).toBe(false);
+    expect(provider.verifyCallback({ rawBody: "{}", headers: {}, pathToken: "wrong" }).ok).toBe(
+      false,
+    );
     expect(provider.verifyCallback({ rawBody: "{}", headers: {} }).ok).toBe(false);
   });
 });
@@ -112,7 +131,11 @@ describe("DarajaProvider.parseCallback", () => {
   const provider = new DarajaProvider(darajaConfig, new MockHttpClient(), clock);
 
   it("normalizes a success callback with receipt and amount", () => {
-    const raw = darajaSuccessCallback({ checkoutRequestId: "chk_777", amount: 1500, receipt: "QGH1A2B3C" });
+    const raw = darajaSuccessCallback({
+      checkoutRequestId: "chk_777",
+      amount: 1500,
+      receipt: "QGH1A2B3C",
+    });
     const res = provider.parseCallback({ rawBody: raw, headers: {} });
     expect(res.ok).toBe(true);
     if (!res.ok) return;
@@ -141,14 +164,12 @@ describe("DarajaProvider.parseCallback", () => {
 
 describe("DarajaProvider.refund (PAY-5, B2C)", () => {
   it("initiates a B2C payout and returns processing", async () => {
-    const http = new MockHttpClient()
-      .push({ access_token: "tok", expires_in: "3599" })
-      .push({
-        ConversationID: "AG_123",
-        OriginatorConversationID: "oc_1",
-        ResponseCode: "0",
-        ResponseDescription: "Accept the service request successfully.",
-      });
+    const http = new MockHttpClient().push({ access_token: "tok", expires_in: "3599" }).push({
+      ConversationID: "AG_123",
+      OriginatorConversationID: "oc_1",
+      ResponseCode: "0",
+      ResponseDescription: "Accept the service request successfully.",
+    });
     const provider = new DarajaProvider(darajaConfig, http, clock);
     const res = await provider.refund({
       payment: {

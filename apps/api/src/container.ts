@@ -101,13 +101,19 @@ export function buildContainer(
   const paymentRepo: PaymentRepository = db
     ? new PostgresPaymentRepository(db)
     : new InMemoryPaymentRepository();
-  const orders: OrderRepository = db ? new PostgresOrderRepository(db) : new InMemoryOrderRepository();
+  const orders: OrderRepository = db
+    ? new PostgresOrderRepository(db)
+    : new InMemoryOrderRepository();
   const fees: FeeStore = db ? new PostgresFeeStore(db) : new InMemoryFeeStore();
   const idempotency: IdempotencyStore = db
     ? new PostgresIdempotencyStore(db, clock)
     : new InMemoryIdempotencyStore(clock);
-  const replayGuard: ReplayGuard = db ? new PostgresReplayGuard(db, clock) : new InMemoryReplayGuard(clock);
-  const sendOnceGuard: SendOnceGuard = db ? new PostgresSendOnceGuard(db) : new InMemorySendOnceGuard();
+  const replayGuard: ReplayGuard = db
+    ? new PostgresReplayGuard(db, clock)
+    : new InMemoryReplayGuard(clock);
+  const sendOnceGuard: SendOnceGuard = db
+    ? new PostgresSendOnceGuard(db)
+    : new InMemorySendOnceGuard();
 
   // --- Catalog ---
   const catalog = new CatalogService({ products: productRepo, inventory: inventoryRepo, clock });
@@ -115,9 +121,7 @@ export function buildContainer(
   // --- Comms ---
   const messageSender: MessageSender =
     overrides.messageSender ??
-    (config.todoku.apiKey
-      ? new TodokuSender(config.todoku, http)
-      : new InMemoryMessageSender());
+    (config.todoku.apiKey ? new TodokuSender(config.todoku, http) : new InMemoryMessageSender());
   const comms = new CommsService({
     sender: messageSender,
     guard: sendOnceGuard,

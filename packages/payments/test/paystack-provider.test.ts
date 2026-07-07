@@ -24,7 +24,11 @@ describe("PaystackProvider (PAY-6)", () => {
     const http = new MockHttpClient().push({
       status: true,
       message: "Authorization URL created",
-      data: { authorization_url: "https://checkout.paystack.com/x", access_code: "ac", reference: "pay_1" },
+      data: {
+        authorization_url: "https://checkout.paystack.com/x",
+        access_code: "ac",
+        reference: "pay_1",
+      },
     });
     const provider = new PaystackProvider(config, http);
     const res = await provider.initiate(intent);
@@ -44,9 +48,18 @@ describe("PaystackProvider (PAY-6)", () => {
 
   it("verifies a valid HMAC-SHA512 signature and rejects a forged one", () => {
     const provider = new PaystackProvider(config, new MockHttpClient());
-    const body = JSON.stringify({ event: "charge.success", data: { reference: "pay_1", amount: 150000, currency: "KES", status: "success" } });
-    expect(provider.verifyCallback({ rawBody: body, headers: { "x-paystack-signature": sign(body) } }).ok).toBe(true);
-    expect(provider.verifyCallback({ rawBody: body, headers: { "x-paystack-signature": "deadbeef" } }).ok).toBe(false);
+    const body = JSON.stringify({
+      event: "charge.success",
+      data: { reference: "pay_1", amount: 150000, currency: "KES", status: "success" },
+    });
+    expect(
+      provider.verifyCallback({ rawBody: body, headers: { "x-paystack-signature": sign(body) } })
+        .ok,
+    ).toBe(true);
+    expect(
+      provider.verifyCallback({ rawBody: body, headers: { "x-paystack-signature": "deadbeef" } })
+        .ok,
+    ).toBe(false);
     expect(provider.verifyCallback({ rawBody: body, headers: {} }).ok).toBe(false);
   });
 

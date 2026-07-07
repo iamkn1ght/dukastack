@@ -7,7 +7,13 @@ import {
   type Result,
 } from "@dukastack/core";
 import { templates } from "./templates.js";
-import type { MessageChannel, MessageResult, MessageSender, OutboundMessage, SendOnceGuard } from "./types.js";
+import type {
+  MessageChannel,
+  MessageResult,
+  MessageSender,
+  OutboundMessage,
+  SendOnceGuard,
+} from "./types.js";
 
 export type SendOutcome =
   | { readonly status: "sent"; readonly result: MessageResult }
@@ -67,7 +73,9 @@ export class CommsService {
   }
 
   /** MSG-1: fire once when a payment settles. */
-  async sendOrderConfirmation(input: OrderConfirmationInput): Promise<Result<SendOutcome, DomainError>> {
+  async sendOrderConfirmation(
+    input: OrderConfirmationInput,
+  ): Promise<Result<SendOutcome, DomainError>> {
     return this.dispatch(`order_confirmation:${input.reference}`, {
       to: input.to,
       channel: input.channel ?? this.defaultChannel,
@@ -82,7 +90,9 @@ export class CommsService {
   }
 
   /** MSG-2: exactly one recovery message per abandoned cart. */
-  async sendAbandonedCartRecovery(input: AbandonedCartInput): Promise<Result<SendOutcome, DomainError>> {
+  async sendAbandonedCartRecovery(
+    input: AbandonedCartInput,
+  ): Promise<Result<SendOutcome, DomainError>> {
     return this.dispatch(`abandoned_cart:${input.reference}`, {
       to: input.to,
       channel: input.channel ?? this.defaultChannel,

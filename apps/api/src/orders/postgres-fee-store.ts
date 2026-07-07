@@ -53,7 +53,9 @@ export class PostgresFeeStore implements FeeStore {
   }
 
   async listByMerchant(merchantId: string): Promise<readonly FeeRecord[]> {
-    const res = await this.db.query<FeeRow>(`SELECT * FROM fees WHERE merchant_id = $1`, [merchantId]);
+    const res = await this.db.query<FeeRow>(`SELECT * FROM fees WHERE merchant_id = $1`, [
+      merchantId,
+    ]);
     return res.rows.map(toFee);
   }
 }

@@ -23,7 +23,9 @@ const json = (body: unknown, status = 200): Response =>
 
 describe("DukastackClient", () => {
   it("builds storefront product URLs and returns typed data", async () => {
-    const { client, calls } = clientWith(() => json({ products: [{ id: "prd_1" }], nextCursor: null }));
+    const { client, calls } = clientWith(() =>
+      json({ products: [{ id: "prd_1" }], nextCursor: null }),
+    );
     const res = await client.storefront.listProducts("mch_1", { limit: 10 });
     expect(res.products[0]?.id).toBe("prd_1");
     expect(calls[0]?.url).toBe("https://api.dukastack.test/v1/storefronts/mch_1/products?limit=10");

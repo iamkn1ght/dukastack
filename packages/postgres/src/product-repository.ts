@@ -65,7 +65,9 @@ export class PostgresProductRepository implements ProductRepository {
     return toProduct(row, await this.variantsFor([row.id]));
   }
 
-  async findVariant(variantId: string): Promise<{ product: Product; variant: ProductVariant } | null> {
+  async findVariant(
+    variantId: string,
+  ): Promise<{ product: Product; variant: ProductVariant } | null> {
     const variants = await this.db.query<VariantRow>(
       `SELECT * FROM product_variants WHERE id = $1`,
       [variantId],

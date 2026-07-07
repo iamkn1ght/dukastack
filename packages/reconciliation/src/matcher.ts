@@ -1,6 +1,11 @@
 import type { Currency } from "@dukastack/core";
 import type { Payment } from "@dukastack/payments";
-import type { Discrepancy, MatchedSettlement, ReconciliationReport, SettlementRecord } from "./types.js";
+import type {
+  Discrepancy,
+  MatchedSettlement,
+  ReconciliationReport,
+  SettlementRecord,
+} from "./types.js";
 
 const SETTLED_STATUSES: ReadonlySet<Payment["status"]> = new Set([
   "paid",

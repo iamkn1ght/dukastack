@@ -168,7 +168,11 @@ export class CatalogService {
 
     for (const line of lines) {
       if (!Number.isInteger(line.quantity) || line.quantity <= 0) {
-        return err(new ValidationError("Line quantity must be a positive integer", { variantId: line.variantId }));
+        return err(
+          new ValidationError("Line quantity must be a positive integer", {
+            variantId: line.variantId,
+          }),
+        );
       }
       const found = await this.products.findVariant(line.variantId);
       if (!found) return err(new NotFoundError("Variant", line.variantId));

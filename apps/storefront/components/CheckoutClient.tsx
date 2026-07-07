@@ -40,7 +40,10 @@ export function CheckoutClient({ merchantName }: { merchantName: string }) {
       });
 
       if (payment.status === "failed") {
-        setPhase({ name: "failed", message: "We couldn't start the M-Pesa prompt. Please try again." });
+        setPhase({
+          name: "failed",
+          message: "We couldn't start the M-Pesa prompt. Please try again.",
+        });
         return;
       }
 
@@ -80,10 +83,18 @@ export function CheckoutClient({ merchantName }: { merchantName: string }) {
         cart.clear();
         setPhase({ name: "paid", payment: settled });
       } else {
-        setPhase({ name: "failed", message: "Still not confirmed. Please try again.", paymentId: settled.id });
+        setPhase({
+          name: "failed",
+          message: "Still not confirmed. Please try again.",
+          paymentId: settled.id,
+        });
       }
     } catch {
-      setPhase({ name: "failed", message: "Retry failed. Please try again.", paymentId: phase.paymentId });
+      setPhase({
+        name: "failed",
+        message: "Retry failed. Please try again.",
+        paymentId: phase.paymentId,
+      });
     }
   }
 
@@ -122,8 +133,16 @@ export function CheckoutClient({ merchantName }: { merchantName: string }) {
       </div>
 
       {phase.name === "awaiting_pin" && (
-        <div className="alert alert--info" role="status" style={{ marginBottom: 16, display: "flex", gap: 10 }}>
-          <span className="spinner" style={{ borderTopColor: "var(--native)", borderColor: "rgba(46,125,91,.3)" }} aria-hidden />
+        <div
+          className="alert alert--info"
+          role="status"
+          style={{ marginBottom: 16, display: "flex", gap: 10 }}
+        >
+          <span
+            className="spinner"
+            style={{ borderTopColor: "var(--native)", borderColor: "rgba(46,125,91,.3)" }}
+            aria-hidden
+          />
           Check your phone — enter your M-Pesa PIN to complete{" "}
           {formatMinor(cart.subtotalMinor.toString(), cart.currency)}.
         </div>
@@ -140,7 +159,11 @@ export function CheckoutClient({ merchantName }: { merchantName: string }) {
           Try again
         </button>
       ) : (
-        <button type="submit" className="btn btn--clay" disabled={disabled || cart.items.length === 0}>
+        <button
+          type="submit"
+          className="btn btn--clay"
+          disabled={disabled || cart.items.length === 0}
+        >
           {disabled ? (
             <>
               <span className="spinner" aria-hidden /> Processing…

@@ -8,12 +8,7 @@ export type ProviderName = "mpesa" | "paystack";
  * never be orphaned in `processing`.
  */
 export type PaymentStatus =
-  | "pending"
-  | "processing"
-  | "paid"
-  | "failed"
-  | "partially_refunded"
-  | "refunded";
+  "pending" | "processing" | "paid" | "failed" | "partially_refunded" | "refunded";
 
 export type RefundStatus = "pending" | "processing" | "succeeded" | "failed";
 

@@ -7,7 +7,8 @@ export interface IdempotencyRecord {
   readonly expiresAt: number;
 }
 
-export type ClaimOutcome = { readonly claimed: true } | { readonly claimed: false; readonly existingValue: string };
+export type ClaimOutcome =
+  { readonly claimed: true } | { readonly claimed: false; readonly existingValue: string };
 
 /**
  * Idempotency store (PAY-4). Guarantees that a checkout request carrying the same

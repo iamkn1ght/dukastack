@@ -46,7 +46,9 @@ export class DarajaProvider implements PaymentProvider {
       return err(new ValidationError("M-Pesa checkout requires a customer phone number"));
     }
     if (intent.amount.currency !== "KES") {
-      return err(new ValidationError("M-Pesa settles in KES only", { currency: intent.amount.currency }));
+      return err(
+        new ValidationError("M-Pesa settles in KES only", { currency: intent.amount.currency }),
+      );
     }
 
     const timestamp = darajaTimestamp(this.clock);
@@ -100,7 +102,8 @@ export class DarajaProvider implements PaymentProvider {
     const items = cb.CallbackMetadata?.Item ?? [];
     const meta = Object.fromEntries(items.map((i) => [i.Name, i.Value]));
 
-    const receipt = typeof meta["MpesaReceiptNumber"] === "string" ? meta["MpesaReceiptNumber"] : undefined;
+    const receipt =
+      typeof meta["MpesaReceiptNumber"] === "string" ? meta["MpesaReceiptNumber"] : undefined;
     const amountValue = meta["Amount"];
     const amount =
       typeof amountValue === "number" || typeof amountValue === "string"
@@ -127,7 +130,9 @@ export class DarajaProvider implements PaymentProvider {
     }
     const destination = request.destinationMsisdn ?? request.payment.customerMsisdn;
     if (!destination) {
-      return err(new ValidationError("A destination phone number is required to refund over M-Pesa"));
+      return err(
+        new ValidationError("A destination phone number is required to refund over M-Pesa"),
+      );
     }
 
     const res = await this.client.b2cPayment({

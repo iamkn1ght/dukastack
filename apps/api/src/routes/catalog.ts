@@ -40,17 +40,13 @@ export function registerCatalogRoutes(app: FastifyInstance, deps: RouteDeps): vo
     return { product: serializeProduct(product) };
   });
 
-  app.post(
-    "/v1/variants/:variantId/stock",
-    { preHandler: deps.apiKeyGuard },
-    async (request) => {
-      const { variantId } = request.params as { variantId: string };
-      const { delta } = AdjustStockSchema.parse(request.body);
-      const res = await catalog.adjustStock(variantId, delta);
-      if (!res.ok) throw res.error;
-      return { variantId, onHand: res.value.onHand, reserved: res.value.reserved };
-    },
-  );
+  app.post("/v1/variants/:variantId/stock", { preHandler: deps.apiKeyGuard }, async (request) => {
+    const { variantId } = request.params as { variantId: string };
+    const { delta } = AdjustStockSchema.parse(request.body);
+    const res = await catalog.adjustStock(variantId, delta);
+    if (!res.ok) throw res.error;
+    return { variantId, onHand: res.value.onHand, reserved: res.value.reserved };
+  });
 
   // --- Public storefront reads (no auth) ---
   app.get("/v1/storefronts/:merchantId/products", async (request) => {

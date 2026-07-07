@@ -11,7 +11,8 @@ async function main(): Promise<void> {
     console.error("DATABASE_URL is required to run migrations.");
     process.exit(1);
   }
-  const ssl = process.env.NODE_ENV === "production" || /supabase|sslmode=require/.test(connectionString);
+  const ssl =
+    process.env.NODE_ENV === "production" || /supabase|sslmode=require/.test(connectionString);
   const { db, pool } = createDb({ connectionString, ssl });
   try {
     const ran = await runMigrations(db);

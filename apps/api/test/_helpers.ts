@@ -1,4 +1,11 @@
-import { ok, type DomainError, type HttpClient, type HttpRequest, type HttpResponse, type Result } from "@dukastack/core";
+import {
+  ok,
+  type DomainError,
+  type HttpClient,
+  type HttpRequest,
+  type HttpResponse,
+  type Result,
+} from "@dukastack/core";
 import { InMemoryMessageSender } from "@dukastack/comms";
 import { loadConfig } from "../src/config.js";
 import { buildApp } from "../src/app.js";
@@ -49,7 +56,11 @@ export async function makeTestApp(http: MockHttpClient) {
   return { app, container, sender, config, apiKey: "dk_test_key_123" };
 }
 
-export function darajaSuccessCallback(checkoutRequestId: string, amount: number, receipt: string): string {
+export function darajaSuccessCallback(
+  checkoutRequestId: string,
+  amount: number,
+  receipt: string,
+): string {
   return JSON.stringify({
     Body: {
       stkCallback: {

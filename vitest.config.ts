@@ -39,7 +39,12 @@ export default defineConfig({
       thresholds: {
         // The money-touching packages carry the strictest gate.
         "packages/payments/src/**": { statements: 85, branches: 80, functions: 85, lines: 85 },
-        "packages/reconciliation/src/**": { statements: 80, branches: 75, functions: 80, lines: 80 },
+        "packages/reconciliation/src/**": {
+          statements: 80,
+          branches: 75,
+          functions: 80,
+          lines: 80,
+        },
       },
     },
   },

@@ -81,8 +81,14 @@ export class DukastackClient {
     get: (paymentId: string) =>
       this.request<{ payment: PaymentDTO }>("GET", `/v1/payments/${encodeURIComponent(paymentId)}`),
     retry: (paymentId: string) =>
-      this.request<{ payment: PaymentDTO }>("POST", `/v1/payments/${encodeURIComponent(paymentId)}/retry`),
-    refund: (paymentId: string, body: { amountMajor: number; reason?: string; destinationPhone?: string }) =>
+      this.request<{ payment: PaymentDTO }>(
+        "POST",
+        `/v1/payments/${encodeURIComponent(paymentId)}/retry`,
+      ),
+    refund: (
+      paymentId: string,
+      body: { amountMajor: number; reason?: string; destinationPhone?: string },
+    ) =>
       this.request<{ payment: PaymentDTO }>(
         "POST",
         `/v1/payments/${encodeURIComponent(paymentId)}/refund`,
@@ -98,7 +104,8 @@ export class DukastackClient {
         "GET",
         `/v1/products${this.qs({ merchantId, ...params })}`,
       ),
-    get: (id: string) => this.request<{ product: ProductDTO }>("GET", `/v1/products/${encodeURIComponent(id)}`),
+    get: (id: string) =>
+      this.request<{ product: ProductDTO }>("GET", `/v1/products/${encodeURIComponent(id)}`),
     adjustStock: (variantId: string, delta: number) =>
       this.request<{ variantId: string; onHand: number; reserved: number }>(
         "POST",
@@ -110,7 +117,8 @@ export class DukastackClient {
   readonly orders = {
     list: (merchantId: string, limit = 50) =>
       this.request<{ orders: OrderDTO[] }>("GET", `/v1/orders${this.qs({ merchantId, limit })}`),
-    get: (id: string) => this.request<{ order: OrderDTO }>("GET", `/v1/orders/${encodeURIComponent(id)}`),
+    get: (id: string) =>
+      this.request<{ order: OrderDTO }>("GET", `/v1/orders/${encodeURIComponent(id)}`),
   };
 
   /** Poll a payment until it leaves `processing` or the attempt budget runs out. */
@@ -165,7 +173,9 @@ export class DukastackClient {
       const text = await res.text();
       const json = text ? (JSON.parse(text) as unknown) : {};
       if (!res.ok) {
-        const envelope = json as { error?: { code?: string; message?: string; details?: Record<string, unknown> } };
+        const envelope = json as {
+          error?: { code?: string; message?: string; details?: Record<string, unknown> };
+        };
         throw new DukastackApiError(
           res.status,
           envelope.error?.code ?? "UNKNOWN",

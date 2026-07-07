@@ -15,7 +15,9 @@ export class PostgresInventoryRepository implements InventoryRepository {
   constructor(private readonly db: Db) {}
 
   async get(variantId: string): Promise<InventoryItem | null> {
-    const res = await this.db.query<InventoryRow>(`SELECT * FROM inventory WHERE variant_id = $1`, [variantId]);
+    const res = await this.db.query<InventoryRow>(`SELECT * FROM inventory WHERE variant_id = $1`, [
+      variantId,
+    ]);
     return res.rows[0] ? toInventory(res.rows[0]) : null;
   }
 
@@ -34,7 +36,10 @@ export class PostgresInventoryRepository implements InventoryRepository {
    * concurrent checkouts racing for the last unit cannot both win, because the
    * `on_hand - reserved >= qty` predicate is evaluated under the row lock.
    */
-  async tryReserve(variantId: string, quantity: number): Promise<Result<InventoryItem, DomainError>> {
+  async tryReserve(
+    variantId: string,
+    quantity: number,
+  ): Promise<Result<InventoryItem, DomainError>> {
     if (!Number.isInteger(quantity) || quantity <= 0) {
       return err(new InsufficientStockError(variantId, quantity, 0));
     }
@@ -50,7 +55,9 @@ export class PostgresInventoryRepository implements InventoryRepository {
     // Distinguish "no such variant" from "not enough stock".
     const existing = await this.get(variantId);
     if (!existing) return err(new NotFoundError("Inventory", variantId));
-    return err(new InsufficientStockError(variantId, quantity, existing.onHand - existing.reserved));
+    return err(
+      new InsufficientStockError(variantId, quantity, existing.onHand - existing.reserved),
+    );
   }
 
   async commit(variantId: string, quantity: number): Promise<void> {
@@ -87,7 +94,10 @@ export class PostgresInventoryRepository implements InventoryRepository {
   }
 
   async findReservation(id: string): Promise<InventoryReservation | null> {
-    const res = await this.db.query<ReservationRow>(`SELECT * FROM inventory_reservations WHERE id = $1`, [id]);
+    const res = await this.db.query<ReservationRow>(
+      `SELECT * FROM inventory_reservations WHERE id = $1`,
+      [id],
+    );
     return res.rows[0] ? toReservation(res.rows[0]) : null;
   }
 

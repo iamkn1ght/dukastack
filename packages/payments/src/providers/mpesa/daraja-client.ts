@@ -81,7 +81,9 @@ export class DarajaClient {
     });
     if (!res.ok) return res;
     if (res.value.status !== 200) {
-      return err(new ProviderError("Daraja OAuth failed", { details: { status: res.value.status } }));
+      return err(
+        new ProviderError("Daraja OAuth failed", { details: { status: res.value.status } }),
+      );
     }
     const parsed = safeJson<OAuthTokenResponse>(res.value.body);
     if (!parsed || !parsed.access_token) {
@@ -92,9 +94,7 @@ export class DarajaClient {
     return ok(parsed.access_token);
   }
 
-  async stkPush(
-    body: StkPushRequest,
-  ): Promise<Result<StkPushSuccess, DomainError>> {
+  async stkPush(body: StkPushRequest): Promise<Result<StkPushSuccess, DomainError>> {
     const token = await this.getAccessToken();
     if (!token.ok) return token;
 
@@ -139,7 +139,11 @@ export class DarajaClient {
     }
     const json = safeJson<B2CAccepted>(res.value.body);
     if (json && json.ResponseCode === "0") return ok(json);
-    return err(new ProviderError("Daraja B2C request rejected", { details: { body: res.value.body.slice(0, 200) } }));
+    return err(
+      new ProviderError("Daraja B2C request rejected", {
+        details: { body: res.value.body.slice(0, 200) },
+      }),
+    );
   }
 }
 

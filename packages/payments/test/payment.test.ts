@@ -46,7 +46,13 @@ function refund(payment: Payment, amountMajor: number): Refund {
 describe("payment aggregate", () => {
   it("starts pending and records attempts through the lifecycle", () => {
     const p = createPayment(
-      { orderId: "o", merchantId: "m", provider: "mpesa", amount: Money.of(500, "KES"), idempotencyKey: "k" },
+      {
+        orderId: "o",
+        merchantId: "m",
+        provider: "mpesa",
+        amount: Money.of(500, "KES"),
+        idempotencyKey: "k",
+      },
       clock,
     );
     expect(p.status).toBe("pending");
@@ -60,7 +66,13 @@ describe("payment aggregate", () => {
 
   it("cannot mark a failed payment as paid (guards double settlement)", () => {
     const p = createPayment(
-      { orderId: "o", merchantId: "m", provider: "mpesa", amount: Money.of(500, "KES"), idempotencyKey: "k" },
+      {
+        orderId: "o",
+        merchantId: "m",
+        provider: "mpesa",
+        amount: Money.of(500, "KES"),
+        idempotencyKey: "k",
+      },
       clock,
     );
     const processing = markProcessing(p, "chk", clock);
@@ -97,7 +109,13 @@ describe("payment aggregate", () => {
 
     it("refuses to refund an unsettled payment", () => {
       const p = createPayment(
-        { orderId: "o", merchantId: "m", provider: "mpesa", amount: Money.of(500, "KES"), idempotencyKey: "k" },
+        {
+          orderId: "o",
+          merchantId: "m",
+          provider: "mpesa",
+          amount: Money.of(500, "KES"),
+          idempotencyKey: "k",
+        },
         clock,
       );
       const res = applyRefund(p, refund(p, 100), clock);

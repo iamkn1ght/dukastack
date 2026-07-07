@@ -55,7 +55,13 @@ export function AddToCart({ merchantId, productHandle, productTitle, variants }:
             id="variant"
             value={variantId}
             onChange={(e) => setVariantId(e.target.value)}
-            style={{ minHeight: 48, padding: "12px 14px", border: "1px solid var(--line)", borderRadius: 4, fontSize: 16 }}
+            style={{
+              minHeight: 48,
+              padding: "12px 14px",
+              border: "1px solid var(--line)",
+              borderRadius: 4,
+              fontSize: 16,
+            }}
           >
             {variants.map((v) => (
               <option key={v.id} value={v.id}>

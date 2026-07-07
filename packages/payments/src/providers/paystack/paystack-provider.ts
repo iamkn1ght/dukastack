@@ -80,7 +80,9 @@ export class PaystackProvider implements PaymentProvider {
     if (!signature) {
       return err(new ProviderError("Missing Paystack signature"));
     }
-    const expected = createHmac("sha512", this.config.secretKey).update(input.rawBody).digest("hex");
+    const expected = createHmac("sha512", this.config.secretKey)
+      .update(input.rawBody)
+      .digest("hex");
     if (!safeEqual(expected, signature)) {
       return err(new ProviderError("Invalid Paystack signature", { retryable: false }));
     }
@@ -128,7 +130,11 @@ export class PaystackProvider implements PaymentProvider {
     if (!json?.status) {
       return err(new ProviderError(json?.message ?? "Paystack refund failed"));
     }
-    return ok({ providerRef: String(json.data?.id ?? reference), outcome: "processing", raw: json.data });
+    return ok({
+      providerRef: String(json.data?.id ?? reference),
+      outcome: "processing",
+      raw: json.data,
+    });
   }
 }
 

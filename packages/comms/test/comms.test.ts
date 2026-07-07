@@ -22,8 +22,12 @@ describe("templates", () => {
   });
 
   it("pluralizes the abandoned-cart item count", () => {
-    expect(templates.abandoned_cart({ merchantName: "M", recoveryUrl: "u", itemCount: 1 })).toContain("1 item");
-    expect(templates.abandoned_cart({ merchantName: "M", recoveryUrl: "u", itemCount: 3 })).toContain("3 items");
+    expect(
+      templates.abandoned_cart({ merchantName: "M", recoveryUrl: "u", itemCount: 1 }),
+    ).toContain("1 item");
+    expect(
+      templates.abandoned_cart({ merchantName: "M", recoveryUrl: "u", itemCount: 3 }),
+    ).toContain("3 items");
   });
 });
 
@@ -33,7 +37,11 @@ describe("CommsService", () => {
 
   beforeEach(() => {
     sender = new InMemoryMessageSender();
-    service = new CommsService({ sender, guard: new InMemorySendOnceGuard(), defaultChannel: "sms" });
+    service = new CommsService({
+      sender,
+      guard: new InMemorySendOnceGuard(),
+      defaultChannel: "sms",
+    });
   });
 
   it("sends an order confirmation (MSG-1)", async () => {
@@ -79,8 +87,20 @@ describe("CommsService", () => {
   });
 
   it("allows multiple distinct delivery updates (MSG-3)", async () => {
-    await service.sendDeliveryUpdate({ to, merchantName: "M", orderNumber: "1", statusText: "dispatched", reference: "ord_1" });
-    await service.sendDeliveryUpdate({ to, merchantName: "M", orderNumber: "1", statusText: "delivered", reference: "ord_1" });
+    await service.sendDeliveryUpdate({
+      to,
+      merchantName: "M",
+      orderNumber: "1",
+      statusText: "dispatched",
+      reference: "ord_1",
+    });
+    await service.sendDeliveryUpdate({
+      to,
+      merchantName: "M",
+      orderNumber: "1",
+      statusText: "delivered",
+      reference: "ord_1",
+    });
     expect(sender.sent).toHaveLength(2);
   });
 });

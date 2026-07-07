@@ -46,7 +46,9 @@ export class PostgresPaymentRepository implements PaymentRepository {
   }
 
   async findByProviderRef(providerRef: string): Promise<Payment | null> {
-    const res = await this.db.query<PaymentRow>(`SELECT * FROM payments WHERE provider_ref = $1`, [providerRef]);
+    const res = await this.db.query<PaymentRow>(`SELECT * FROM payments WHERE provider_ref = $1`, [
+      providerRef,
+    ]);
     return res.rows[0] ? toPayment(res.rows[0]) : null;
   }
 

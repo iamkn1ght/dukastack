@@ -31,11 +31,16 @@ function reducer(state: CartState, action: CartAction): CartState {
       return action.state;
     case "add": {
       // A cart belongs to one merchant; switching merchants starts fresh.
-      const base = state.merchantId === action.merchantId ? state : { merchantId: action.merchantId, items: [] };
+      const base =
+        state.merchantId === action.merchantId
+          ? state
+          : { merchantId: action.merchantId, items: [] };
       const existing = base.items.find((i) => i.variantId === action.item.variantId);
       const items = existing
         ? base.items.map((i) =>
-            i.variantId === action.item.variantId ? { ...i, quantity: i.quantity + action.item.quantity } : i,
+            i.variantId === action.item.variantId
+              ? { ...i, quantity: i.quantity + action.item.quantity }
+              : i,
           )
         : [...base.items, action.item];
       return { merchantId: action.merchantId, items };
@@ -44,7 +49,9 @@ function reducer(state: CartState, action: CartAction): CartState {
       return {
         ...state,
         items: state.items
-          .map((i) => (i.variantId === action.variantId ? { ...i, quantity: Math.max(0, action.quantity) } : i))
+          .map((i) =>
+            i.variantId === action.variantId ? { ...i, quantity: Math.max(0, action.quantity) } : i,
+          )
           .filter((i) => i.quantity > 0),
       };
     case "remove":
@@ -90,7 +97,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<CartContextValue>(() => {
     const count = state.items.reduce((n, i) => n + i.quantity, 0);
-    const subtotalMinor = state.items.reduce((sum, i) => sum + BigInt(i.unitPriceMinor) * BigInt(i.quantity), 0n);
+    const subtotalMinor = state.items.reduce(
+      (sum, i) => sum + BigInt(i.unitPriceMinor) * BigInt(i.quantity),
+      0n,
+    );
     return {
       ...state,
       add: (item, merchantId) => dispatch({ type: "add", item, merchantId }),

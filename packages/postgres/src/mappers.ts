@@ -1,5 +1,10 @@
 import { Money, type Currency, type Msisdn } from "@dukastack/core";
-import type { InventoryItem, InventoryReservation, Product, ProductVariant } from "@dukastack/catalog";
+import type {
+  InventoryItem,
+  InventoryReservation,
+  Product,
+  ProductVariant,
+} from "@dukastack/catalog";
 import type { Payment, PaymentAttempt, ProviderName, Refund } from "@dukastack/payments";
 
 /** Raw row shapes as pg returns them (bigint → string, timestamptz → Date, jsonb → object). */
@@ -64,7 +69,12 @@ export interface InventoryRow {
 }
 
 export function toInventory(row: InventoryRow): InventoryItem {
-  return { variantId: row.variant_id, onHand: row.on_hand, reserved: row.reserved, policy: row.policy };
+  return {
+    variantId: row.variant_id,
+    onHand: row.on_hand,
+    reserved: row.reserved,
+    policy: row.policy,
+  };
 }
 
 export interface ReservationRow {
