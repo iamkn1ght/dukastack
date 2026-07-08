@@ -35,14 +35,23 @@ port (products, inventory with the atomic oversell guard, payments, idempotency,
 replay, send-once) plus the API's order/fee tables. Swapping in-memory → Postgres
 is the single `DATABASE_URL` switch; no domain code changes.
 
-## 2. Railway (API)
+## 2. Railway (both services)
 
-The repo ships a [`Dockerfile`](../Dockerfile) and [`railway.json`](../railway.json),
-so Railway builds and runs the API with no manual build/start config.
+The repo ships **two Dockerfiles** at the root — [`Dockerfile`](../Dockerfile) (API)
+and [`Dockerfile.storefront`](../Dockerfile.storefront) (Next.js storefront). Both
+services are added from the same repo (a shared/npm-workspaces monorepo), so each
+one is told which Dockerfile to use with the `RAILWAY_DOCKERFILE_PATH` variable.
+The build context is the repo root for both, so the storefront can compile against
+the workspace's `@dukastack/sdk`.
 
-1. **New Project → Deploy from GitHub repo** → pick `iamkn1ght/dukastack`. Railway
-   detects `railway.json` (Dockerfile build, healthcheck `/health`, restart-on-failure).
-2. **Variables** — add these (from `.env.example`) in the service settings:
+> There is intentionally **no** `railway.json` — a single root config would be
+> shared by both services and force them to the same build.
+
+### 2a. API service (`@dukastack/api`)
+
+1. On the api service, set variable **`RAILWAY_DOCKERFILE_PATH=Dockerfile`**
+   (Railway also auto-detects the root `Dockerfile`, but set it explicitly).
+2. **Variables** — add these (from `.env.example`):
 
    | Variable                                                         | Value                                             |
    | ---------------------------------------------------------------- | ------------------------------------------------- |
@@ -59,30 +68,37 @@ so Railway builds and runs the API with no manual build/start config.
 
    You do **not** set `PORT` — Railway injects it and the app reads it automatically.
 
-3. Deploy. `GET https://<app>.up.railway.app/health/ready` should return
-   `"persistence":"postgres"`.
+3. Under **Settings → Networking**, generate a domain. Deploy, then
+   `GET https://<api>.up.railway.app/health/ready` should return `"persistence":"postgres"`.
 4. Register the `MPESA_CALLBACK_URL` in the Daraja portal for your shortcode. (The
    engine appends the secret `MPESA_CALLBACK_TOKEN` as a path segment automatically,
    so the public URL Daraja calls is `…/webhooks/mpesa/stk/<token>`.)
 
-**Auto-deploy on push:** Railway's GitHub integration redeploys on every push to
-`main`. The GitHub Actions **`deploy-staging`** job additionally applies DB
-migrations to staging — enable it by setting repo **variable** `STAGING_ENABLED=true`
-and repo **secret** `STAGING_DATABASE_URL`. Until then it's skipped and CI stays green.
+### 2b. Storefront service (`@dukastack/storefront`)
 
-## 3. Storefront (Vercel or Railway)
+Deploy this **after** the API has a domain (it's baked into the build).
 
-The Next.js storefront is deployed **once per merchant**:
+1. On the storefront service, set variable **`RAILWAY_DOCKERFILE_PATH=Dockerfile.storefront`**.
+2. **Variables** (these are inlined at build time, so set them before deploying):
 
-```
-NEXT_PUBLIC_API_BASE=https://<your-app>.up.railway.app
-NEXT_PUBLIC_MERCHANT_ID=mch_njeri
-NEXT_PUBLIC_MERCHANT_NAME="Njeri Apparel"
-```
+   | Variable                    | Value                                                       |
+   | --------------------------- | ----------------------------------------------------------- |
+   | `NEXT_PUBLIC_API_BASE`      | your API's Railway URL, e.g. `https://<api>.up.railway.app` |
+   | `NEXT_PUBLIC_MERCHANT_ID`   | the merchant this storefront serves, e.g. `mch_njeri`       |
+   | `NEXT_PUBLIC_MERCHANT_NAME` | display name, e.g. `Njeri Apparel`                          |
+   | `NODE_ENV`                  | `production`                                                |
 
-Vercel is the natural home for Next.js; Railway also works (`npm run start -w @dukastack/storefront`).
+3. Generate a domain (Settings → Networking) and deploy. Because `NEXT_PUBLIC_*`
+   is compiled in, **changing the merchant later requires a redeploy**. One
+   storefront service per merchant.
 
-## 4. Onboard a merchant + smoke test
+**Auto-deploy on push:** Railway's GitHub integration redeploys both services on
+every push to `main`. The GitHub Actions **`deploy-staging`** job additionally
+applies DB migrations to staging — enable it by setting repo **variable**
+`STAGING_ENABLED=true` and repo **secret** `STAGING_DATABASE_URL`. Until then it's
+skipped and CI stays green.
+
+## 3. Onboard a merchant + smoke test
 
 ```bash
 DUKASTACK_API_BASE=https://<api> DUKASTACK_API_KEY=dk_… MERCHANT_ID=mch_njeri \
@@ -93,7 +109,7 @@ Then run a real checkout from the storefront against **Daraja sandbox** — the 
 prompt hits the test number, the callback settles the order, the confirmation SMS
 fires, and reconciliation balances. That is the Done test on live rails.
 
-## 5. Local Daraja callbacks (before Railway)
+## 4. Local Daraja callbacks (before Railway)
 
 Daraja must reach your callback URL. For local testing, tunnel it:
 
