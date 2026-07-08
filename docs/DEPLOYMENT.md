@@ -37,18 +37,38 @@ is the single `DATABASE_URL` switch; no domain code changes.
 
 ## 2. Railway (API)
 
-1. New service → deploy from the GitHub repo.
-2. **Build:** `npm ci && npm run build` · **Start:** `npm run start -w @dukastack/api`
-3. Set variables (from `.env.example`) as Railway secrets — at minimum:
-   `DATABASE_URL`, `DUKASTACK_API_KEYS`, `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`,
-   `MPESA_PASSKEY`, `MPESA_SHORTCODE`, `MPESA_CALLBACK_TOKEN`, `SUPABASE_REGION=eu-west-1`,
-   and `MIGRATE_ON_BOOT=true` (runs pending migrations on start) — or run migrations
-   as a separate deploy step.
-4. Railway gives the service a public HTTPS URL. Set **`MPESA_CALLBACK_URL`** to
-   `https://<your-app>.up.railway.app/webhooks/mpesa/stk` — this is the URL Daraja
-   calls back on. (The engine appends the secret `MPESA_CALLBACK_TOKEN` as a path
-   segment automatically.)
-5. Register that callback URL in the Daraja portal for your shortcode.
+The repo ships a [`Dockerfile`](../Dockerfile) and [`railway.json`](../railway.json),
+so Railway builds and runs the API with no manual build/start config.
+
+1. **New Project → Deploy from GitHub repo** → pick `iamkn1ght/dukastack`. Railway
+   detects `railway.json` (Dockerfile build, healthcheck `/health`, restart-on-failure).
+2. **Variables** — add these (from `.env.example`) in the service settings:
+
+   | Variable                                                         | Value                                             |
+   | ---------------------------------------------------------------- | ------------------------------------------------- |
+   | `DATABASE_URL`                                                   | your Supabase pooled connection string            |
+   | `DUKASTACK_API_KEYS`                                             | one or more admin keys, comma-separated           |
+   | `MPESA_ENVIRONMENT`                                              | `sandbox` (then `production`)                     |
+   | `MPESA_CONSUMER_KEY` / `MPESA_CONSUMER_SECRET` / `MPESA_PASSKEY` | Daraja creds                                      |
+   | `MPESA_SHORTCODE`                                                | your Lipa na M-Pesa shortcode/till                |
+   | `MPESA_CALLBACK_TOKEN`                                           | a long random string (≥32 chars)                  |
+   | `MPESA_CALLBACK_URL`                                             | `https://<app>.up.railway.app/webhooks/mpesa/stk` |
+   | `SUPABASE_REGION`                                                | `eu-west-1`                                       |
+   | `MIGRATE_ON_BOOT`                                                | `true` (applies pending migrations on start)      |
+   | `NODE_ENV`                                                       | `production`                                      |
+
+   You do **not** set `PORT` — Railway injects it and the app reads it automatically.
+
+3. Deploy. `GET https://<app>.up.railway.app/health/ready` should return
+   `"persistence":"postgres"`.
+4. Register the `MPESA_CALLBACK_URL` in the Daraja portal for your shortcode. (The
+   engine appends the secret `MPESA_CALLBACK_TOKEN` as a path segment automatically,
+   so the public URL Daraja calls is `…/webhooks/mpesa/stk/<token>`.)
+
+**Auto-deploy on push:** Railway's GitHub integration redeploys on every push to
+`main`. The GitHub Actions **`deploy-staging`** job additionally applies DB
+migrations to staging — enable it by setting repo **variable** `STAGING_ENABLED=true`
+and repo **secret** `STAGING_DATABASE_URL`. Until then it's skipped and CI stays green.
 
 ## 3. Storefront (Vercel or Railway)
 

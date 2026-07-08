@@ -55,15 +55,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Build engine (Reboot Pack)
-        run: npm run build
-      # Secrets come from the environment, never the repo. Region pinned eu-west-1.
-      - name: Deploy
-        run: node scripts/reboot-pack.mjs --deploy --env staging
+      - run: npm run build
+      # Apply DB migrations to staging before the new app version boots. Railway
+      # deploys the app itself via its GitHub integration; this keeps the schema
+      # current independently. Idempotent.
+      - name: Migrate staging database
+        run: npm run db:migrate
         env:
-          SUPABASE_REGION: eu-west-1
           DATABASE_URL: ${{ secrets.STAGING_DATABASE_URL }}
-          MPESA_CONSUMER_KEY: ${{ secrets.STAGING_MPESA_CONSUMER_KEY }}
-          MPESA_CONSUMER_SECRET: ${{ secrets.STAGING_MPESA_CONSUMER_SECRET }}
-          MPESA_PASSKEY: ${{ secrets.STAGING_MPESA_PASSKEY }}
-          DUKASTACK_API_KEYS: ${{ secrets.STAGING_API_KEYS }}
+          SUPABASE_REGION: eu-west-1

@@ -1,0 +1,21 @@
+# Rebuilt inside the image
+node_modules
+**/node_modules
+**/dist
+**/.next
+*.tsbuildinfo
+
+# Never ship secrets or local state
+.env
+.env.*
+!.env.example
+
+# VCS / CI / docs / artifacts not needed at runtime
+.git
+.github
+coverage
+reboot-pack.json
+dukastack brandguide
+docs
+*.md
+!README.md
