@@ -51,7 +51,9 @@ const CATALOG = [
     title: "Shea & Baobab Body Butter",
     description: "Whipped shea and baobab body butter, 200ml.",
     status: "active",
-    variants: [{ sku: "SBB-200", title: "200ml", priceMajor: 1200, currency: "KES", initialStock: 40 }],
+    variants: [
+      { sku: "SBB-200", title: "200ml", priceMajor: 1200, currency: "KES", initialStock: 40 },
+    ],
   },
 ];
 

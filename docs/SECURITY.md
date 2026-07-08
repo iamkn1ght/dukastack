@@ -4,12 +4,12 @@ Production-grade controls implemented in code, plus the review checklist.
 
 ## Payment webhook integrity
 
-| Threat | Control | Where |
-|---|---|---|
-| Forged M-Pesa callback | High-entropy **path token** compared in **constant time**; unknown token → 401 | `daraja-provider.verifyCallback` |
-| Forged Paystack webhook | **HMAC-SHA512** over the exact raw body, constant-time compare | `paystack-provider.verifyCallback` |
-| Replayed callback (Daraja delivers duplicates) | **Replay guard** keyed on receipt/checkout id; processed at-most-once | `replay-guard.ts` |
-| Body tampering after signing | Signatures computed over the **raw request bytes** (Fastify raw-body capture) | `apps/api/src/app.ts` |
+| Threat                                         | Control                                                                        | Where                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------- |
+| Forged M-Pesa callback                         | High-entropy **path token** compared in **constant time**; unknown token → 401 | `daraja-provider.verifyCallback`   |
+| Forged Paystack webhook                        | **HMAC-SHA512** over the exact raw body, constant-time compare                 | `paystack-provider.verifyCallback` |
+| Replayed callback (Daraja delivers duplicates) | **Replay guard** keyed on receipt/checkout id; processed at-most-once          | `replay-guard.ts`                  |
+| Body tampering after signing                   | Signatures computed over the **raw request bytes** (Fastify raw-body capture)  | `apps/api/src/app.ts`              |
 
 Raw body is preserved by a content-type parser so signatures verify against the
 exact bytes received, not a re-serialized object.
@@ -22,7 +22,7 @@ exact bytes received, not a re-serialized object.
 - **State machine** — illegal transitions are unrepresentable; a settled payment
   can't be re-settled; refunds can't exceed the captured amount. (`state-machine.ts`, `payment.ts`)
 - **Retries** are transient-only (network/5xx/timeout) with exponential backoff +
-  full jitter; a bank *decline* fails fast and is never retried. (`retry.ts`)
+  full jitter; a bank _decline_ fails fast and is never retried. (`retry.ts`)
 - **Oversell prevention** — inventory reservations are atomic and all-or-nothing
   across an order. (`catalog/inventory.ts`)
 

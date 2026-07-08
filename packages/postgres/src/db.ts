@@ -22,11 +22,15 @@ export interface Db {
   tx<T>(fn: (db: Db) => Promise<T>): Promise<T>;
 }
 
+interface PgQueryResult {
+  rows?: unknown[];
+  rowCount?: number | null;
+}
+
 interface Queryable {
-  query(
-    sql: string,
-    params?: readonly unknown[],
-  ): Promise<{ rows: unknown[]; rowCount: number | null }>;
+  // pg returns a single result for one statement, or an ARRAY of results when a
+  // text query contains multiple statements (e.g. a migration file).
+  query(sql: string, params?: readonly unknown[]): Promise<PgQueryResult | PgQueryResult[]>;
 }
 
 /** `Db` over a pg Pool or a pooled client (for transactions). */
@@ -37,8 +41,11 @@ export class PgDatabase implements Db {
   ) {}
 
   async query<T>(sql: string, params: readonly unknown[] = []): Promise<QueryResult<T>> {
-    const res = await this.queryable.query(sql, params);
-    return { rows: res.rows as T[], rowCount: res.rowCount ?? res.rows.length };
+    const raw = await this.queryable.query(sql, params);
+    // A multi-statement text query yields an array of results; take the last.
+    const res = Array.isArray(raw) ? (raw[raw.length - 1] ?? {}) : raw;
+    const rows = (res.rows ?? []) as T[];
+    return { rows, rowCount: res.rowCount ?? rows.length };
   }
 
   async tx<T>(fn: (db: Db) => Promise<T>): Promise<T> {

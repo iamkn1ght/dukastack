@@ -4,7 +4,7 @@ Base URL: `http://localhost:8080` (dev). All bodies are JSON. Errors use a
 consistent envelope:
 
 ```json
-{ "error": { "code": "INSUFFICIENT_STOCK", "message": "…", "details": { } } }
+{ "error": { "code": "INSUFFICIENT_STOCK", "message": "…", "details": {} } }
 ```
 
 Codes map to HTTP status (`VALIDATION`→400, `NOT_FOUND`→404, `CONFLICT`/
@@ -100,16 +100,21 @@ const { payment } = await dukastack.checkout.create({
   lines: [{ variantId, quantity: 1 }],
 });
 const settled = await dukastack.waitForPayment(payment.id); // polls to a terminal state
-if (settled.status === "paid") { /* show confirmation */ }
+if (settled.status === "paid") {
+  /* show confirmation */
+}
 ```
 
 Errors throw `DukastackApiError` carrying the server's `code`:
 
 ```ts
 import { DukastackApiError } from "@dukastack/sdk";
-try { await dukastack.checkout.create(req); }
-catch (e) {
-  if (e instanceof DukastackApiError && e.code === "INSUFFICIENT_STOCK") { /* … */ }
+try {
+  await dukastack.checkout.create(req);
+} catch (e) {
+  if (e instanceof DukastackApiError && e.code === "INSUFFICIENT_STOCK") {
+    /* … */
+  }
 }
 ```
 

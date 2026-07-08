@@ -90,8 +90,12 @@ if (args.has("--verify")) {
 } else if (args.has("--deploy")) {
   verify();
   const manifest = buildManifest();
-  console.log(`Deploying engine ${manifest.engineVersion} (${manifest.generatedFromSha.slice(0, 8)})`);
-  console.log("Steps: build → run migrations → boot API/admin. (Infra-specific runner wires this.)");
+  console.log(
+    `Deploying engine ${manifest.engineVersion} (${manifest.generatedFromSha.slice(0, 8)})`,
+  );
+  console.log(
+    "Steps: build → run migrations → boot API/admin. (Infra-specific runner wires this.)",
+  );
 } else {
   const manifest = buildManifest();
   const outPath = join(root, "reboot-pack.json");

@@ -63,7 +63,7 @@ handleCallback (webhook)
 
 The `PaymentStatus` state machine
 ([`state-machine.ts`](../packages/payments/src/state-machine.ts)) makes illegal
-moves *unrepresentable*: `paid → pending`, re-failing a settled payment, or
+moves _unrepresentable_: `paid → pending`, re-failing a settled payment, or
 refunding beyond the captured amount cannot happen. That is what turns
 "double-charge / orphaned order" from a hoped-against bug into an impossibility.
 

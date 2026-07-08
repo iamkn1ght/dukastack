@@ -38,7 +38,7 @@ is the single `DATABASE_URL` switch; no domain code changes.
 ## 2. Railway (API)
 
 1. New service → deploy from the GitHub repo.
-2. **Build:** `npm ci && npm run build`  · **Start:** `npm run start -w @dukastack/api`
+2. **Build:** `npm ci && npm run build` · **Start:** `npm run start -w @dukastack/api`
 3. Set variables (from `.env.example`) as Railway secrets — at minimum:
    `DATABASE_URL`, `DUKASTACK_API_KEYS`, `MPESA_CONSUMER_KEY`, `MPESA_CONSUMER_SECRET`,
    `MPESA_PASSKEY`, `MPESA_SHORTCODE`, `MPESA_CALLBACK_TOKEN`, `SUPABASE_REGION=eu-west-1`,
@@ -53,11 +53,13 @@ is the single `DATABASE_URL` switch; no domain code changes.
 ## 3. Storefront (Vercel or Railway)
 
 The Next.js storefront is deployed **once per merchant**:
+
 ```
 NEXT_PUBLIC_API_BASE=https://<your-app>.up.railway.app
 NEXT_PUBLIC_MERCHANT_ID=mch_njeri
 NEXT_PUBLIC_MERCHANT_NAME="Njeri Apparel"
 ```
+
 Vercel is the natural home for Next.js; Railway also works (`npm run start -w @dukastack/storefront`).
 
 ## 4. Onboard a merchant + smoke test
@@ -66,6 +68,7 @@ Vercel is the natural home for Next.js; Railway also works (`npm run start -w @d
 DUKASTACK_API_BASE=https://<api> DUKASTACK_API_KEY=dk_… MERCHANT_ID=mch_njeri \
   node scripts/seed.mjs                # creates the demo catalog
 ```
+
 Then run a real checkout from the storefront against **Daraja sandbox** — the STK
 prompt hits the test number, the callback settles the order, the confirmation SMS
 fires, and reconciliation balances. That is the Done test on live rails.
@@ -73,6 +76,7 @@ fires, and reconciliation balances. That is the Done test on live rails.
 ## 5. Local Daraja callbacks (before Railway)
 
 Daraja must reach your callback URL. For local testing, tunnel it:
+
 ```bash
 cloudflared tunnel --url http://localhost:8080     # or: ngrok http 8080
 # set MPESA_CALLBACK_URL to the tunnel URL + /webhooks/mpesa/stk

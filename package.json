@@ -24,6 +24,8 @@
     "format:check": "prettier --check .",
     "api:dev": "npm run dev --workspace @dukastack/api",
     "storefront:dev": "npm run dev --workspace @dukastack/storefront",
+    "db:migrate": "npm run migrate --workspace @dukastack/postgres",
+    "db:smoke": "node --env-file-if-exists=.env scripts/smoke-supabase.mjs",
     "reboot": "node scripts/reboot-pack.mjs",
     "ci": "npm run format:check && npm run lint && npm run typecheck && npm run test"
   },

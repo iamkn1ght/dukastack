@@ -1,0 +1,11 @@
+# Generated / vendored
+node_modules
+**/dist
+**/.next
+coverage
+build
+package-lock.json
+reboot-pack.json
+
+# Provided source artifacts — do not reformat
+dukastack brandguide

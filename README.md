@@ -79,9 +79,9 @@ cd apps/storefront && cp .env.example .env.local && npm run dev   # http://local
 
 ## The Done test
 
-The MVP's single acceptance test — *"a real order is paid on M-Pesa without
+The MVP's single acceptance test — _"a real order is paid on M-Pesa without
 leaving the store, the money reconciles, and the merchant sees it, repeatedly,
-with no staff intervention"* — is **codified and automated** in
+with no staff intervention"_ — is **codified and automated** in
 [`apps/api/test/done-test.test.ts`](apps/api/test/done-test.test.ts): it runs the
 full flow 3× consecutively through the real HTTP surface and reconciles the books.
 
@@ -97,5 +97,8 @@ Everything that can be proven in code is green. The only remaining inputs are
 
 ## Status
 
-Sprints **S0–S8** implemented to the code-complete boundary. 128 tests, strict
-TypeScript throughout. See [docs/STORY_COVERAGE.md](docs/STORY_COVERAGE.md).
+Sprints **S0–S8** implemented to the code-complete boundary. 139 tests, strict
+TypeScript throughout. Persistence verified against a live Supabase (eu-west-1):
+migrations applied, adapters + atomic oversell guard exercised end-to-end, and the
+API boots with `/health/ready` reporting `persistence: postgres`. See
+[docs/STORY_COVERAGE.md](docs/STORY_COVERAGE.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

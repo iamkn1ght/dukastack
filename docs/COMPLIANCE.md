@@ -2,7 +2,7 @@
 
 > **Status:** engineering posture documented and implemented in code. Legal
 > review and formal sign-off are the remaining external steps (see end).
-> This is a compliance *note* for review, not legal advice.
+> This is a compliance _note_ for review, not legal advice.
 
 ## 1. Payments — CBK / National Payment System (NPS)
 
