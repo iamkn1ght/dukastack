@@ -68,6 +68,11 @@ the workspace's `@dukastack/sdk`.
 
    You do **not** set `PORT` — Railway injects it and the app reads it automatically.
 
+   > **Paste real values, not the `<placeholders>`.** Only `DATABASE_URL` and
+   > `DUKASTACK_API_KEYS` are strictly required to boot. `MPESA_CALLBACK_URL` is
+   > best left **unset** until you have both the domain and Daraja creds — it then
+   > defaults harmlessly and won't block startup.
+
 3. Under **Settings → Networking**, generate a domain. Deploy, then
    `GET https://<api>.up.railway.app/health/ready` should return `"persistence":"postgres"`.
 4. Register the `MPESA_CALLBACK_URL` in the Daraja portal for your shortcode. (The

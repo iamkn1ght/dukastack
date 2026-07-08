@@ -35,19 +35,23 @@ const EnvSchema = z.object({
   MPESA_SHORTCODE: z.string().default("174379"),
   MPESA_PASSKEY: z.string().default(""),
   MPESA_TRANSACTION_TYPE: z.enum(["paybill", "till"]).default("paybill"),
-  MPESA_CALLBACK_URL: z.string().url().default("https://api.dukastack.com/webhooks/mpesa/stk"),
+  // External-integration URLs are plain strings, not strictly `.url()`: a blank or
+  // placeholder value on a not-yet-configured integration must never crash boot.
+  // They're only exercised when M-Pesa/Todoku are actually used, and the provider
+  // surfaces a clear error then.
+  MPESA_CALLBACK_URL: z.string().min(1).default("https://api.dukastack.com/webhooks/mpesa/stk"),
   MPESA_CALLBACK_TOKEN: z.string().min(8).default("dev_callback_token_change_me"),
 
   MPESA_B2C_SHORTCODE: z.string().optional(),
   MPESA_B2C_INITIATOR_NAME: z.string().optional(),
   MPESA_B2C_SECURITY_CREDENTIAL: z.string().optional(),
-  MPESA_B2C_RESULT_URL: z.string().url().optional(),
-  MPESA_B2C_TIMEOUT_URL: z.string().url().optional(),
+  MPESA_B2C_RESULT_URL: z.string().optional(),
+  MPESA_B2C_TIMEOUT_URL: z.string().optional(),
 
   PAYSTACK_SECRET_KEY: z.string().optional(),
   PAYSTACK_PUBLIC_KEY: z.string().optional(),
 
-  TODOKU_API_BASE: z.string().url().default("https://todoku.kmv.internal"),
+  TODOKU_API_BASE: z.string().min(1).default("https://todoku.kmv.internal"),
   TODOKU_API_KEY: z.string().default(""),
   TODOKU_DEFAULT_SENDER: z.string().default("DUKASTACK"),
 });

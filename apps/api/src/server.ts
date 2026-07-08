@@ -17,13 +17,14 @@ async function main(): Promise<void> {
   process.on("SIGTERM", () => void close("SIGTERM"));
   process.on("SIGINT", () => void close("SIGINT"));
 
-  try {
-    await app.listen({ port: config.port, host: config.host });
-    app.log.info({ port: config.port, env: config.env }, "dukastack_api_listening");
-  } catch (err) {
-    app.log.error({ err }, "failed_to_start");
-    process.exit(1);
-  }
+  await app.listen({ port: config.port, host: config.host });
+  app.log.info({ port: config.port, env: config.env }, "dukastack_api_listening");
 }
 
-void main();
+// One clean error line on any boot failure (bad config, DB unreachable, port in use)
+// instead of an unhandled-rejection stack trace.
+main().catch((err: unknown) => {
+  const message = err instanceof Error ? err.message : String(err);
+  process.stderr.write(`dukastack_api failed to start: ${message}\n`);
+  process.exit(1);
+});
